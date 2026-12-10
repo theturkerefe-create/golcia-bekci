@@ -129,9 +129,9 @@ def bildir(baslik, metin, oncelik=5):
     if not konu:
         print("(NTFY_TOPIC yok, bildirim atılmadı)")
         return
-    body = metin.encode("utf-8")[:4000]
-    requests.post(f"https://ntfy.sh/{konu}", data=body, timeout=30,
-                  headers={"Title": baslik.encode("utf-8"), "Priority": str(oncelik), "Tags": "robot"}).raise_for_status()
+    # JSON ile: başlıktaki Türkçe harfler HTTP header'ında bozuluyor
+    requests.post("https://ntfy.sh/", json={"topic": konu.strip(), "title": baslik, "message": metin[:3500],
+                                            "priority": oncelik, "tags": ["robot"]}, timeout=30).raise_for_status()
 
 
 def main():
