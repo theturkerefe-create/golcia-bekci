@@ -131,28 +131,22 @@ def fark(eski, yeni):
 
 
 def yorum_kontrol(eski):
-    """Mağazanın en yeni 20 yorumu + yıldız dağılımı. Yeni 1-3★ yorum ya da yorumsuz 1-3★ puan → satır."""
+    """Mağazanın en yeni 20 yorumu; daha önce görülmemiş, son 3 günde yazılmış 1-3★ yorum → satır.
+    ponytail: yıldız dağılımı kullanılmıyor; Trendyol'un iki sunucusu farklı toplam döndürüyor (258/324, 10 Ara)."""
     j = ty("/discovery-sellerstore-gateway-service/api/ugc/product-reviews",
            {"sellerId": TRENDYOL_MAGAZA, "page": 0, "size": 20, **TY_SF})
-    dagilim = {str(x["rate"]): x["count"] for x in j["contentSummary"]["ratingCounts"]}
     liste = j["productReviews"]["content"]
-    if not dagilim or not liste:
+    if not liste:
         raise RuntimeError("yorum verisi boş")
-    yeni = {"gorulen": sorted({x["id"] for x in liste} | set((eski or {}).get("gorulen", [])))[-300:],
-            "dagilim": dagilim}
+    yeni = {"gorulen": sorted({x["id"] for x in liste} | set((eski or {}).get("gorulen", [])))[-300:]}
     if not eski:
         return [], yeni
-    satir, yorumlu = [], {}
+    satir, sinir = [], (time.time() - 3 * 86400) * 1000
     for x in liste:
-        if x["id"] in eski["gorulen"] or x["rate"] > 3:
+        if x["id"] in eski["gorulen"] or x["rate"] > 3 or (x.get("createdDate") or 0) < sinir:
             continue
-        yorumlu[str(x["rate"])] = yorumlu.get(str(x["rate"]), 0) + 1
         yorum = re.sub(r"\s+", " ", x.get("comment") or "").strip()
         satir.append(f"{'⭐' * x['rate']} {kisa((x.get('product') or {}).get('title'))}: “{yorum[:200]}”")
-    for r in "123":
-        fazla = dagilim.get(r, 0) - eski["dagilim"].get(r, 0) - yorumlu.get(r, 0)
-        if fazla > 0:
-            satir.append(f"{'⭐' * int(r)} {fazla} yeni yorumsuz {r} yıldız puan")
     return satir, yeni
 
 
@@ -230,7 +224,7 @@ def main():
         if durum.get("yorum_hata"):
             hata_mesaj.append("Trendyol yorumları yine okunuyor.")
         durum["yorum_hata"] = False
-        print(f"yorum: {sum(durum['yorum']['dagilim'].values())} puan")
+        print(f"yorum: {len(durum['yorum']['gorulen'])} görülen yorum")
     except Exception as e:
         print(f"yorum: HATA {e}")
         if not durum.get("yorum_hata"):
@@ -374,18 +368,18 @@ def _kontrol():
         assert golcia(eski) == eski
 
         # yorum: ilk tur sessiz; sonra yeni 2★ yorum + yorumsuz 1★ puan yakalanır, 5★ sessiz
-        def veri(yorumlar, dag):
-            return {"contentSummary": {"ratingCounts": [{"rate": int(k), "count": v} for k, v in dag.items()]},
-                    "productReviews": {"content": yorumlar}}
-        y1 = [{"id": 1, "rate": 5, "comment": "güzel", "product": {"title": "GOLCIA Max 777 ml"}}]
-        ty = lambda yol, p: veri(y1, {"1": 3, "2": 1, "5": 10})
+        simdi = time.time() * 1000
+        y1 = [{"id": 1, "rate": 5, "comment": "güzel", "product": {"title": "GOLCIA Max 777 ml"}, "createdDate": simdi}]
+        ty = lambda yol, p: {"productReviews": {"content": y1}}
         satir, durum_y = yorum_kontrol(None)
         assert satir == []
-        y2 = [{"id": 2, "rate": 2, "comment": "çok  küçük", "product": {"title": "GOLCIA Mini 60 ml"}},
-              {"id": 3, "rate": 5, "comment": "süper", "product": {"title": "X"}}] + y1
-        ty = lambda yol, p: veri(y2, {"1": 4, "2": 2, "5": 11})
-        satir, _ = yorum_kontrol(durum_y)
-        assert satir == ["⭐⭐ Mini 60 ml: “çok küçük”", "⭐ 1 yeni yorumsuz 1 yıldız puan"], satir
+        y2 = [{"id": 2, "rate": 2, "comment": "çok  küçük", "product": {"title": "GOLCIA Mini 60 ml"}, "createdDate": simdi},
+              {"id": 3, "rate": 5, "comment": "süper", "product": {"title": "X"}, "createdDate": simdi},
+              {"id": 4, "rate": 1, "comment": "eski", "product": {"title": "X"}, "createdDate": simdi - 9 * 86400e3}] + y1
+        ty = lambda yol, p: {"productReviews": {"content": y2}}
+        satir, durum_y2 = yorum_kontrol(durum_y)
+        assert satir == ["⭐⭐ Mini 60 ml: “çok küçük”"], satir
+        assert yorum_kontrol(durum_y2)[0] == []  # aynı yorum ikinci kez gelmez
 
         # arama sırası: 2. sayfada 5. sırada → 41
         def sahte_ty(yol, p):
