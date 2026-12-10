@@ -1,7 +1,7 @@
 name: arama
 on:
   schedule:
-    - cron: "40 17 * * *"   # 20:40 TR'de başlar, rapor 21:30'da gönderilir (erken biterse bekler)
+    - cron: "15 17 * * *"   # 20:15 TR başlar (~45 dk sürer), rapor 21:30da gönderilir (erken biterse bekler)
   workflow_dispatch:
 concurrency: arama
 permissions:
