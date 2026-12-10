@@ -62,7 +62,7 @@ def hepsiburada():
     return out
 
 
-def golcia():
+def golcia(eski):
     # ponytail: ikas vitrin API'si ürünleri boş döndürüyor; ürün sayfaları tek tek okunuyor (116 sayfa, saatte bir)
     xml = al("https://golcia.com/products.xml").text
     linkler = re.findall(r"<loc>([^<]+)</loc>", xml)
@@ -74,14 +74,17 @@ def golcia():
     out = {}
 
     def oku(url):
-        try:
-            return url, al(url).text
-        except Exception:
-            return url, ""  # tek sayfa düşerse tur bozulmasın; o ürün "kalktı" değil, eski hali korunur
+        for _ in range(2):
+            try:
+                return url, al(url, max_redirects=5).text
+            except Exception:
+                time.sleep(2)
+        return url, ""
 
     with ThreadPoolExecutor(6) as ex:
         for url, p in ex.map(oku, linkler):
-            if not p:
+            if not p:  # sayfa okunamadı: o ürün "kalktı" sayılmasın, eski hali korunur
+                out.update({k: v for k, v in eski.items() if v.get("url") == url})
                 continue
             ad = html.unescape((ad_desen.search(p) or [None, url])[1]).strip()
             # Her sayfa aynı 4 "öne çıkan" ürünü de gömüyor; sadece sayfanın kendi ürünü (JSON-LD'deki sku) alınır.
@@ -89,7 +92,7 @@ def golcia():
             hepsi = desen.findall(p)
             varyant = [v for v in hepsi if v[1] in kendi] or hepsi[-1:]
             for fiyat, sku, adet in varyant:
-                out[sku] = {"ad": f"{ad} [{sku}]" if len(varyant) > 1 else ad,
+                out[sku] = {"ad": f"{ad} [{sku}]" if len(varyant) > 1 else ad, "url": url,
                             "fiyat": float(fiyat), "stok": "var" if float(adet) > 0 else "yok"}
     return out
 
@@ -145,7 +148,7 @@ def main():
             continue
         eski = durum.get(ad, {})
         try:
-            yeni = fn()
+            yeni = fn(eski.get("ilanlar", {})) if fn is golcia else fn()
             # Sayfa bozuk gelip "her şey kalktı" spam'i olmasın: ilan sayısı yarıdan aza düştüyse okuma hatası say.
             if not yeni or (eski.get("ilanlar") and len(yeni) < len(eski["ilanlar"]) / 2):
                 raise RuntimeError(f"{len(yeni)} ilan geldi (önceki {len(eski.get('ilanlar', {}))})")
@@ -186,6 +189,14 @@ def _kontrol():
     assert any("yeni ilan: C" in x for x in d) and any("kalktı/kapandı: B" in x for x in d)
     assert any("stok var → yok" in x for x in d) and any("10,00 TL → 12,50 TL" in x for x in d)
     assert fark(a, a) == []
+    # golcia.com sayfası okunamazsa eski kayıt korunur ("kalktı" alarmı yok)
+    global al
+    gercek, al = al, lambda url, **kw: (_ for _ in ()).throw(RuntimeError()) if "x-urun" in url else         type("R", (), {"text": "<loc>https://golcia.com/x-urun</loc>"})()
+    try:
+        eski = {"S1": {"ad": "X", "fiyat": 1.0, "stok": "var", "url": "https://golcia.com/x-urun"}}
+        assert golcia(eski) == eski
+    finally:
+        al = gercek
     print("kontrol tamam")
 
 
