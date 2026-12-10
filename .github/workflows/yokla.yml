@@ -1,0 +1,22 @@
+name: yokla
+on: workflow_dispatch
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q curl_cffi
+      - shell: python
+        run: |
+          import time
+          from curl_cffi import requests
+          sf = {"channelId": 1, "countryCode": "TR", "language": "tr", "storefrontId": 1, "culture": "tr-TR"}
+          hdr = {"accept": "application/json", "origin": "https://www.trendyol.com", "referer": "https://www.trendyol.com/", "x-agentname": "web", "x-platform": "web"}
+          ck = {"storefrontId": "1", "countryCode": "TR", "language": "tr", "platform": "web"}
+          for i in range(8):
+              S = requests.Session(impersonate="chrome")
+              j = S.get("https://apigw.trendyol.com/discovery-sellerstore-gateway-service/api/ugc/product-reviews", params={"sellerId": 1246745, "page": 0, "size": 20, **sf}, headers=hdr, cookies=ck, timeout=30).json()
+              c = j["contentSummary"]; pr = j["productReviews"]
+              print("OLCUM", i, c["totalRatingCount"], c["totalCommentCount"], {x["rate"]: x["count"] for x in c["ratingCounts"]}, pr["totalElements"], [x["id"] for x in pr["content"][:3]])
+              time.sleep(3)
