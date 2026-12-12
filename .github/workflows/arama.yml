@@ -1,7 +1,6 @@
 name: arama
 on:
-  schedule:
-    - cron: "15 17 * * *"   # yedek; asıl başlatan bekci.yml döngüsü (20:15 TR). Rapor 21:30da, günde bir kez
+  # schedule yok: GitHub'ın zamanlayıcısı 15 saat geciktirebiliyor (12 Ara). Başlatan bekci.yml döngüsü (20:15 TR).
   workflow_dispatch:
 concurrency: arama
 permissions:

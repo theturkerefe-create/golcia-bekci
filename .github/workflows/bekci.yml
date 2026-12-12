@@ -1,7 +1,8 @@
 name: bekci
 # GitHub'ın zamanlayıcısı turları sessizce atlıyor (10–12 Ara: 1,5 günde 2 tur). O yüzden tek bir iş
-# ~5,5 saat açık kalıp her çeyrek saatte tur atar, sonra kendini yeniden başlatır (workflow_dispatch).
-# schedule sadece zincir koparsa yeniden başlatıcı; concurrency aynı anda tek döngü olmasını sağlar.
+# ~5,5 saat açık kalıp her çeyrek saatte tur atar. İlk turdan sonra ardılını sıraya koyar (workflow_dispatch);
+# concurrency ardılı bu iş bitene (ya da ölene) kadar bekletir, aynı anda tek döngü olur.
+# schedule sadece zincir koparsa yeniden başlatıcı (saatlik; gecikse de zararsız, sıraya girer).
 on:
   schedule:
     - cron: "7 * * * *"
@@ -18,7 +19,6 @@ jobs:
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - run: echo "BASLA=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
@@ -30,10 +30,12 @@ jobs:
           git config user.name "GOLCIA BOT"
           git config user.email "golcia-bot@users.noreply.github.com"
           bitis=$(( $(date +%s) + 320*60 ))
-          arama_istendi=""
+          arama_istendi=""; ardil=""
           while [ "$(date +%s)" -lt "$bitis" ]; do
             git pull -q --rebase || true
             python bekci.py || echo "tur hata verdi"
+            # ilk turdan sonra ardılı sıraya koy (hemen çöken iş zincir kurmasın)
+            [ -z "$ardil" ] && gh workflow run bekci.yml && ardil=1
             git add durum.json nabiz
             if ! git diff --cached --quiet; then
               git commit -qm "durum"
@@ -47,10 +49,3 @@ jobs:
             fi
             sleep $(( 900 - $(date +%s) % 900 + 20 ))
           done
-      - name: kendini yeniden başlat
-        if: always()
-        run: |
-          # hızlı çöktüyse (ör. pip) sürekli yeniden başlamasın: en az 10 dk arayla
-          gecen=$(( $(date +%s) - BASLA ))
-          [ "$gecen" -lt 600 ] && sleep $(( 600 - gecen ))
-          gh workflow run bekci.yml -R "${{ github.repository }}" || { sleep 60; gh workflow run bekci.yml -R "${{ github.repository }}"; }
