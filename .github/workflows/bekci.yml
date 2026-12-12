@@ -1,29 +1,56 @@
 name: bekci
+# GitHub'ın zamanlayıcısı turları sessizce atlıyor (10–12 Ara: 1,5 günde 2 tur). O yüzden tek bir iş
+# ~5,5 saat açık kalıp her çeyrek saatte tur atar, sonra kendini yeniden başlatır (workflow_dispatch).
+# schedule sadece zincir koparsa yeniden başlatıcı; concurrency aynı anda tek döngü olmasını sağlar.
 on:
   schedule:
-    - cron: "*/15 * * * *"   # GitHub birkaç dakika geciktirebilir
+    - cron: "7 * * * *"
   workflow_dispatch:
 concurrency: bekci
 permissions:
   contents: write
+  actions: write
 jobs:
-  tur:
+  dongu:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 350
+    env:
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - run: echo "BASLA=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -q curl_cffi
-      - run: python bekci.py
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-      - name: durumu kaydet
+      - name: döngü
+        timeout-minutes: 335
         run: |
           git config user.name "GOLCIA BOT"
           git config user.email "golcia-bot@users.noreply.github.com"
-          git add durum.json
-          git diff --cached --quiet && exit 0
-          git commit -qm "durum"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
+          bitis=$(( $(date +%s) + 320*60 ))
+          arama_istendi=""
+          while [ "$(date +%s)" -lt "$bitis" ]; do
+            git pull -q --rebase || true
+            python bekci.py || echo "tur hata verdi"
+            git add durum.json
+            if ! git diff --cached --quiet; then
+              git commit -qm "durum"
+              for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            fi
+            # 21:30 arama raporu: 20:15–23:59 TR arası, bugünün raporu yoksa bir kez başlat
+            hm=$(date -u +%H%M)
+            if [ -z "$arama_istendi" ] && [ "$hm" -ge 1715 ] && [ "$hm" -lt 2100 ] \
+               && ! head -1 rapor.md | grep -q "$(date -u +%d.%m.%Y)"; then
+              gh workflow run arama.yml && arama_istendi=1
+            fi
+            sleep $(( 900 - $(date +%s) % 900 + 20 ))
+          done
+      - name: kendini yeniden başlat
+        if: always()
+        run: |
+          # hızlı çöktüyse (ör. pip) sürekli yeniden başlamasın: en az 10 dk arayla
+          gecen=$(( $(date +%s) - BASLA ))
+          [ "$gecen" -lt 600 ] && sleep $(( 600 - gecen ))
+          gh workflow run bekci.yml -R "${{ github.repository }}" || { sleep 60; gh workflow run bekci.yml -R "${{ github.repository }}"; }

@@ -183,6 +183,11 @@ def main():
     durum = json.load(open(DURUM, encoding="utf-8")) if os.path.exists(DURUM) else {}
     mesaj, hata_mesaj = [], []
     bugun = time.strftime("%Y-%m-%d")
+    # Bot durup geri geldiyse Efe bilsin (GitHub zamanlayıcısı 10–12 Ara'da turları atladı)
+    son = durum.get("son_tur")
+    if son and time.time() - son > 3600:
+        hata_mesaj.append(f"⚠️ Bot {(time.time() - son) / 3600:.0f} saat çalışmadı "
+                          f"(son tur {time.strftime('%d.%m %H:%M', time.gmtime(son + 3 * 3600))}); şimdi yeniden çalışıyor.")
 
     for ad, fn in PLATFORMLAR.items():
         if fn is golcia and not hepsi:
@@ -211,9 +216,10 @@ def main():
             ad_degisen = sum(x.startswith("✏️") for x in d)
             if ad == "Trendyol" and ad_degisen:  # BEYIN §7: 14 gün sonra etkiyi ölç
                 tarih = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 14 * 86400))
-                durum.setdefault("hatirlat", []).append(
-                    {"tarih": tarih, "metin": f"{bugun} günü {ad_degisen} Trendyol ilanının adı değişti. "
-                                             "14 gün doldu: arama sırası raporuna ve Sheet satışlarına bak (BEYIN §7)."})
+                hat = durum.setdefault("hatirlat", [])
+                if not any(h["tarih"] == tarih for h in hat):  # aynı gün birden çok turda değişse de tek hatırlatma
+                    hat.append({"tarih": tarih, "metin": f"{bugun} günü Trendyol ilan adları değişti. "
+                                                         "14 gün doldu: arama sırası raporuna ve Sheet satışlarına bak (BEYIN §7)."})
         print(f"{ad}: {len(yeni)} ilan")
         durum[ad] = {"ilanlar": yeni, "hata": False}
 
@@ -243,6 +249,7 @@ def main():
             bildir(f"GOLCIA BOT: {adet} değişiklik" if mesaj else "GOLCIA BOT: okuma sorunu", metin,
                    5 if mesaj else 3)
     if not dene:
+        durum["son_tur"] = int(time.time())
         kaydet(DURUM, durum)
 
 
@@ -287,6 +294,10 @@ def arama_satir(q, e, y, ilk):
 
 def arama_main():
     dene = "--dene" in sys.argv
+    tarih = time.strftime("%d.%m.%Y")
+    if not dene and os.path.exists(RAPOR) and tarih in open(RAPOR, encoding="utf-8").readline():
+        print("bugünün raporu zaten gönderildi")  # zamanlayıcı + döngü ikisi de başlatırsa iki rapor gitmesin
+        return
     sorgular = [l.strip() for l in open(os.path.join(KOK, "sorgular.txt"), encoding="utf-8") if l.strip()]
     eski = json.load(open(ARAMA, encoding="utf-8")) if os.path.exists(ARAMA) else {}
     ilk = not eski
@@ -311,7 +322,6 @@ def arama_main():
         sayac[tur] = sayac.get(tur, 0) + 1
         if s:
             satirlar.append(s)
-    tarih = time.strftime("%d.%m.%Y")
     ozet = (f"{len(yeni) - sayac.get('yok', 0) - sayac.get('dustu', 0)}/{len(sorgular)} aramada ilk "
             f"{ARAMA_SAYFA * 36}'dayız. " + ("İlk ölçüm, yarından itibaren değişim." if ilk else
             f"⬆️{sayac.get('yukari', 0)} ⬇️{sayac.get('asagi', 0)} ⚪{sayac.get('ayni', 0)} "
@@ -335,8 +345,8 @@ def arama_main():
     print("\n".join(parcalar))
     if dene:
         return
-    # Zamanlanmış turda erken bittiyse 21:30'u (18:30 UTC) bekle
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+    # GitHub'da erken bittiyse 21:30'u (18:30 UTC) bekle
+    if os.environ.get("GITHUB_ACTIONS"):
         g = time.gmtime()
         kalan = (18 * 3600 + 30 * 60) - (g.tm_hour * 3600 + g.tm_min * 60 + g.tm_sec)
         if 0 < kalan < 3600:
