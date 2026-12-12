@@ -34,7 +34,7 @@ jobs:
           while [ "$(date +%s)" -lt "$bitis" ]; do
             git pull -q --rebase || true
             python bekci.py || echo "tur hata verdi"
-            git add durum.json
+            git add durum.json nabiz
             if ! git diff --cached --quiet; then
               git commit -qm "durum"
               for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

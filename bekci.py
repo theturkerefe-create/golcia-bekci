@@ -23,6 +23,7 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 DURUM = os.path.join(KOK, "durum.json")
 ARAMA = os.path.join(KOK, "arama.json")
 RAPOR = os.path.join(KOK, "rapor.md")
+NABIZ = os.path.join(KOK, "nabiz")  # son turun zamanı; durum.json'u her turda commit'lememek için ayrı
 RAPOR_LINK = "https://github.com/theturkerefe-create/golcia-bekci/blob/main/rapor.md"
 TRENDYOL_MAGAZA = 1246745
 ARAMA_SAYFA = 4  # ponytail: 4 x 36 = ilk 144 sonuç; daha aşağısını müşteri görmüyor
@@ -184,7 +185,7 @@ def main():
     mesaj, hata_mesaj = [], []
     bugun = time.strftime("%Y-%m-%d")
     # Bot durup geri geldiyse Efe bilsin (GitHub zamanlayıcısı 10–12 Ara'da turları atladı)
-    son = durum.get("son_tur")
+    son = int(open(NABIZ).read()) if os.path.exists(NABIZ) else durum.get("son_tur")
     if son and time.time() - son > 3600:
         hata_mesaj.append(f"⚠️ Bot {(time.time() - son) / 3600:.0f} saat çalışmadı "
                           f"(son tur {time.strftime('%d.%m %H:%M', time.gmtime(son + 3 * 3600))}); şimdi yeniden çalışıyor.")
@@ -249,8 +250,10 @@ def main():
             bildir(f"GOLCIA BOT: {adet} değişiklik" if mesaj else "GOLCIA BOT: okuma sorunu", metin,
                    5 if mesaj else 3)
     if not dene:
-        durum["son_tur"] = int(time.time())
+        durum.pop("son_tur", None)
         kaydet(DURUM, durum)
+        with open(NABIZ, "w") as f:
+            f.write(str(int(time.time())))
 
 
 # ---- arama sırası ----
