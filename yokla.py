@@ -1,27 +1,28 @@
-import json, sys, time
-from bekci import ty, trendyol, TY_SF, TRENDYOL_MAGAZA
-ilan = trendyol()
-print("ilan", len(ilan))
-from bekci import S
-def ozet(cid):
-    j = ty("/discovery-storefront-trproductgw-service/api/review-read/product-reviews/detailed",
-           {"contentId": cid, "page": 0, "pageSize": 1, "channelId": 1})
-    s = (j.get("result") or {}).get("summary") or {}
-    return s.get("totalRatingCount"), s.get("totalCommentCount"), {x["rate"]: x["count"] for x in s.get("ratingCounts") or []}
-for tur in range(2):
-    for cid in list(ilan)[:40]:
-        try:
-            print(tur, cid, ozet(cid), ilan[cid]["ad"][:30])
-        except Exception as e:
-            print(tur, cid, "HATA", e)
-        time.sleep(0.2)
-for _ in range(2):
-    j = ty("/discovery-sellerstore-gateway-service/api/ugc/product-reviews", {"sellerId": TRENDYOL_MAGAZA, "page": 0, "size": 20, **TY_SF})
-    cs = j.get("contentSummary") or {}
-    print("magaza", cs.get("totalRatingCount"), cs.get("totalCommentCount"), cs.get("ratingCounts"))
-    for x in j["productReviews"]["content"][:6]:
-        print(x["rate"], x.get("createdDate"), x.get("contentId"), repr((x.get("comment") or "")[:40]), (x.get("product") or {}).get("link"), (x.get("product") or {}).get("rating"))
-# mağaza ilan listesinde ratingScore
-j = ty("/discovery-sellerstore-gateway-service/api/search/", {"q": f"sr/?channelId=1&pi=1&pageSize=20&mid={TRENDYOL_MAGAZA}", **TY_SF})
-for p in j["products"][:20]:
-    print("liste", p.get("contentId") or p.get("id"), p.get("ratingScore"), p.get("url"))
+import json, subprocess, sys
+import bekci
+from bekci import *
+bekci._kontrol()
+durum = json.load(open(DURUM, encoding="utf-8"))
+adlar = {k: v["ad"] for k, v in durum["Trendyol"]["ilanlar"].items()}
+_, kayit = puan_kontrol({}, adlar)
+print("puan kaydı", len(kayit), "ürün,", sum(sum(v["yildiz"].values()) for v in kayit.values()), "değerlendirme")
+kaydet(PUAN, kayit)
+# en yeni gerçek yorumla örnek bildirim
+liste = ty("/discovery-sellerstore-gateway-service/api/ugc/product-reviews",
+           {"sellerId": TRENDYOL_MAGAZA, "page": 0, "size": 20, **TY_SF})["productReviews"]["content"]
+ornek, _ = yorum_kontrol({"gorulen": [x["id"] for x in liste[1:]]}) if False else (None, None)
+y = liste[0]
+bekci.time.time = lambda: y["createdDate"] / 1000
+o, _ = yorum_kontrol({"gorulen": [x["id"] for x in liste[1:]]})
+print(o)
+for u in (o[0][3], o[0][4]):
+    r = S.get(u, timeout=30, allow_redirects=True)
+    print(r.status_code, r.url)
+bildir("(deneme) " + o[0][0], o[0][1], 3, o[0][3], o[0][4])
+# örnek akşam raporu: 10 → 12 Ara arama verisi + bugünkü gerçek yıldızlardan uydurma bir fark
+eski = json.loads(subprocess.check_output(["git", "show", "3226c87:arama.json"]))
+yeni = json.load(open(ARAMA, encoding="utf-8"))
+sorg = [l.strip() for l in open("sorgular.txt", encoding="utf-8") if l.strip()]
+t, _ = aksam_rapor(sorg, eski, yeni, [(kisa(adlar["1126286705"]), ["⭐⭐⭐⭐⭐ (5 yıldız)", "⭐⭐⭐⭐ (4 yıldız)"]),
+                                      (kisa(adlar["1126286670"]), ["⭐ (1 yıldız)"])], "12.12.2026")
+bildir("(deneme, eski veriyle) Akşam raporu", t, 3, RAPOR_LINK)

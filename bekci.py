@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import textwrap
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -23,6 +24,7 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 DURUM = os.path.join(KOK, "durum.json")
 ARAMA = os.path.join(KOK, "arama.json")
 RAPOR = os.path.join(KOK, "rapor.md")
+PUAN = os.path.join(KOK, "puan.json")  # ürün başına yıldız dağılımı, akşam raporunda dünle karşılaştırılır
 NABIZ = os.path.join(KOK, "nabiz")  # son turun zamanı; durum.json'u her turda commit'lememek için ayrı
 RAPOR_LINK = "https://github.com/theturkerefe-create/golcia-bekci/blob/main/rapor.md"
 TRENDYOL_MAGAZA = 1246745
@@ -132,8 +134,9 @@ def fark(eski, yeni):
 
 
 def yorum_kontrol(eski):
-    """Mağazanın en yeni 20 yorumu; daha önce görülmemiş, son 3 günde yazılmış 1-3★ yorum → satır.
-    ponytail: yıldız dağılımı kullanılmıyor; Trendyol'un iki sunucusu farklı toplam döndürüyor (258/324, 10 Ara)."""
+    """Mağazanın en yeni 20 yorumu (liste en yeniden eskiye, sadece yazılı yorumlar; yorumsuz puan burada yok).
+    Daha önce görülmemiş, son 3 günde yazılmış her yazılı yorum (kaç yıldız olursa olsun) → ayrı bildirim:
+    [(başlık, metin, öncelik, ürün linki, yorumlar linki)]."""
     j = ty("/discovery-sellerstore-gateway-service/api/ugc/product-reviews",
            {"sellerId": TRENDYOL_MAGAZA, "page": 0, "size": 20, **TY_SF})
     liste = j["productReviews"]["content"]
@@ -142,13 +145,17 @@ def yorum_kontrol(eski):
     yeni = {"gorulen": sorted({x["id"] for x in liste} | set((eski or {}).get("gorulen", [])))[-300:]}
     if not eski:
         return [], yeni
-    satir, sinir = [], (time.time() - 3 * 86400) * 1000
-    for x in liste:
-        if x["id"] in eski["gorulen"] or x["rate"] > 3 or (x.get("createdDate") or 0) < sinir:
-            continue
+    out, sinir = [], (time.time() - 3 * 86400) * 1000
+    for x in reversed(liste):  # eskiden yeniye: telefonda en yenisi en üstte dursun
         yorum = re.sub(r"\s+", " ", x.get("comment") or "").strip()
-        satir.append(f"{'⭐' * x['rate']} {kisa((x.get('product') or {}).get('title'))}: “{yorum[:200]}”")
-    return satir, yeni
+        if x["id"] in eski["gorulen"] or not yorum or (x.get("createdDate") or 0) < sinir:
+            continue
+        p = x.get("product") or {}
+        link = "https://www.trendyol.com" + (p.get("link") or f"/golcia/urun-p-{x.get('contentId')}")
+        out.append((f"{'⭐' * x['rate']} yeni yorum: {urun_kisa(kisa(p.get('title')))}",
+                    f"“{yorum[:1500]}”\n\n{kisa(p.get('title'))}\nİlana gitmek için dokun.",
+                    5 if x["rate"] <= 3 else 3, link, link.split("?")[0] + "/yorumlar"))
+    return out, yeni
 
 
 def kisa(ad):
@@ -160,7 +167,7 @@ def tl(x):
     return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " TL"
 
 
-def bildir(baslik, metin, oncelik=5, link=None):
+def bildir(baslik, metin, oncelik=5, link=None, yorum_link=None):
     yerel = os.path.join(KOK, ".ntfy")  # bu PC'de kanal adı burada; GitHub'da NTFY_TOPIC secret'ı
     konu = os.environ.get("NTFY_TOPIC") or (open(yerel).read().strip() if os.path.exists(yerel) else "")
     if not konu:
@@ -170,6 +177,8 @@ def bildir(baslik, metin, oncelik=5, link=None):
     j = {"topic": konu.strip(), "title": baslik, "message": metin[:3500], "priority": oncelik, "tags": ["robot"]}
     if link:
         j["click"] = link
+    if yorum_link:
+        j["actions"] = [{"action": "view", "label": "Yorumları aç", "url": yorum_link}]
     requests.post("https://ntfy.sh/", json=j, timeout=30).raise_for_status()
 
 
@@ -224,10 +233,9 @@ def main():
         print(f"{ad}: {len(yeni)} ilan")
         durum[ad] = {"ilanlar": yeni, "hata": False}
 
+    yorumlar = []
     try:
-        satir, durum["yorum"] = yorum_kontrol(durum.get("yorum"))
-        if satir:
-            mesaj.append("Trendyol yorum\n" + "\n".join(satir))
+        yorumlar, durum["yorum"] = yorum_kontrol(durum.get("yorum"))
         if durum.get("yorum_hata"):
             hata_mesaj.append("Trendyol yorumları yine okunuyor.")
         durum["yorum_hata"] = False
@@ -249,6 +257,10 @@ def main():
             adet = sum(m.count("\n") or 1 for m in mesaj) or len(hata_mesaj)
             bildir(f"GOLCIA BOT: {adet} değişiklik" if mesaj else "GOLCIA BOT: okuma sorunu", metin,
                    5 if mesaj else 3)
+    for y in yorumlar:  # her yorum ayrı bildirim: dokununca kendi ilanı açılsın
+        print("\n".join(map(str, y)))
+        if not dene:
+            bildir(*y)
     if not dene:
         durum.pop("son_tur", None)
         kaydet(DURUM, durum)
@@ -275,24 +287,103 @@ def sira(q):
 
 def urun_kisa(ad):
     m = re.match(r"(.{0,40}?\d+(?:[.,]\d+)?\s*(?:ml|lt|litre|l|cm)\b)", ad or "", re.I)
-    return (m.group(1) if m else (ad or "?")[:30]).strip()
+    return m.group(1).strip() if m else textwrap.shorten(ad or "?", 28, placeholder="…")
 
 
-def arama_satir(q, e, y, ilk):
-    """(emoji'li satır, tür). e/y: [sıra, ürün] ya da None."""
-    if y:
-        if ilk or not e:
-            em, tur = ("📍" if ilk else "🆕"), "yeni"
-        elif y[0] < e[0]:
-            em, tur = f"🟢⬆️{e[0] - y[0]}", "yukari"
-        elif y[0] > e[0]:
-            em, tur = f"🔴⬇️{y[0] - e[0]}", "asagi"
-        else:
-            em, tur = "⚪", "ayni"
-        return f"{em} {y[0]}. {q} · {y[1]}", tur
-    if e:
-        return f"❌ {q}: {e[0]}. → ilk {ARAMA_SAYFA * 36}'da yok", "dustu"
-    return None, "yok"
+# ---- değerlendirmeler (yorumsuz puanlar dahil) ----
+
+def yildizlar(cid):
+    """Ürünün yıldız dağılımı {"5": adet, ...}. Mağaza yorum listesinde yorumsuz puan yok; ürün özeti hepsini sayar
+    (13 Ara: iki okuma aynı, mağaza listesindeki toplamla eşleşiyor)."""
+    j = ty("/discovery-storefront-trproductgw-service/api/review-read/product-reviews/detailed",
+           {"contentId": cid, "page": 0, "pageSize": 1, "channelId": 1})
+    return {str(x["rate"]): x["count"] for x in j["result"]["summary"]["ratingCounts"]}
+
+
+def puan_kontrol(eski, adlar):
+    """Son rapordan beri gelen değerlendirmeler: ([(ürün, ["⭐⭐⭐⭐⭐ (5 yıldız)", ...])], yeni kayıt).
+    eski/yeni: {contentId: {"ad", "yildiz"}}; adlar: durum.json'daki Trendyol ilanları {contentId: ad}."""
+    yeni = {}
+    for cid in sorted(set(adlar) | set(eski)):  # kapanan ilan da bakılır (eski siparişten puan gelebilir)
+        try:
+            yeni[cid] = {"ad": adlar.get(cid) or eski[cid]["ad"], "yildiz": yildizlar(cid)}
+        except Exception as e:
+            print(f"puan {cid}: HATA {e}")
+            if cid in eski:
+                yeni[cid] = eski[cid]  # okunamadı: dünkü kalır, yarın fark yine çıkar
+        time.sleep(0.2)
+    gelen = []
+    for cid, v in yeni.items():
+        if cid not in eski:
+            continue  # ponytail: yeni ilan numarası ilk gün sadece kaydedilir (eski puanlar "yeni" sanılmasın)
+        satir = ["⭐" * int(r) + f" ({r} yıldız)" for r in "54321"
+                 for _ in range(v["yildiz"].get(r, 0) - eski[cid]["yildiz"].get(r, 0))]
+        if satir:
+            gelen.append((kisa(v["ad"]), satir))
+    return sorted(gelen, key=lambda g: -len(g[1])), yeni
+
+
+# ---- akşam raporu ----
+
+def aksam_rapor(sorgular, eski, yeni, puanlar, tarih):
+    """(telefona giden kısa metin, rapor.md). eski/yeni: {arama: [sıra, ürün] | None};
+    puanlar: puan_kontrol sonucu, None = ilk kayıt."""
+    N = ARAMA_SAYFA * 36
+    ilk = not eski
+    var = {q: yeni[q] for q in sorgular if yeni.get(q)}
+    e = {q: eski.get(q) for q in sorgular}
+    yuk = sorted(((e[q][0] - y[0], q) for q, y in var.items() if e[q] and y[0] < e[q][0]), reverse=True)
+    dus = sorted((e[q][0] - y[0], q) for q, y in var.items() if e[q] and y[0] > e[q][0])
+    ayni = [q for q, y in var.items() if e[q] and y[0] == e[q][0]]
+    girdi = sorted((y[0], q) for q, y in var.items() if not e[q])
+    cikti = sorted((e[q][0], q) for q in sorgular if e[q] and not yeni.get(q))
+    yoklar = [q for q in sorgular if not yeni.get(q) and not e[q]]
+
+    ust = ["⭐ DEĞERLENDİRMELER (dünkü rapordan beri)"]
+    if puanlar is None:
+        ust.append("İlk kayıt alındı; yarından itibaren gelenler burada.")
+    elif not puanlar:
+        ust.append("Yeni değerlendirme yok.")
+    else:
+        ust[0] += f": {sum(len(s) for _, s in puanlar)}"
+        for ad, s in puanlar:
+            ust += [f"{ad} ({len(s)})"] + s
+    ust += ["", f"🔎 ARAMA SIRASI ({len(sorgular)} arama)",
+            f"{len(var)} aramada ilk {N} üründeyiz" +
+            ("" if ilk else f" (dün {sum(1 for v in eski.values() if v)})") + ".",
+            "Sıra = o aramada kaçıncı ürünüz (1 = en üstte)."]
+    if not ilk:
+        ust += ["", "Dünden bugüne:", f"🟢 {len(yuk)} aramada yükseldik", f"🔴 {len(dus)} aramada düştük",
+                f"⚪ {len(ayni)} aramada aynı kaldık", f"🆕 {len(girdi)} aramada yeni girdik",
+                f"❌ {len(cikti)} aramada ilk {N}'ten çıktık"]
+
+    tel = list(ust)
+    ilk10 = sorted((y[0], q) for q, y in var.items() if y[0] <= 10)
+    if ilk10:
+        tel += ["", f"📍 İLK 10'DAYIZ ({len(ilk10)} arama)"]
+        tel += [f"{s}. sıra · {q}" + (f" (dün {e[q][0]}.)" if e[q] else "" if ilk else " (dün yoktuk)")
+                for s, q in ilk10]
+    for bas, liste in [("🟢 EN ÇOK YÜKSELDİĞİMİZ", yuk), ("🔴 EN ÇOK DÜŞTÜĞÜMÜZ", dus)]:
+        if liste:
+            tel += ["", f"{bas} 5 ARAMA (dün → bugün)"]
+            tel += [f"{q}: {e[q][0]}. → {var[q][0]}. sıra" for _, q in liste[:5]]
+    if girdi and not ilk:
+        tel += ["", "🆕 YENİ GİRDİĞİMİZ (en iyi 5)"] + [f"{q}: {s}. sıra" for s, q in girdi[:5]]
+    if cikti:
+        tel += ["", f"❌ İLK {N}'TEN ÇIKTIĞIMIZ (dünkü sırası en iyi 5)"] + [f"{q}: dün {s}." for s, q in cikti[:5]]
+    tel += ["", "Tam liste ve hangi ürünümüzle çıktığımız için dokun."]
+
+    md = [f"# GOLCIA akşam raporu — {tarih}", ""] + [x + "  " if x else "" for x in ust]
+    md += ["", f"## İlk {N}'te olduğumuz aramalar (bugünkü sıraya göre)", "",
+           "| Bugün | Dün | Arama | Ürünümüz |", "|---|---|---|---|"]
+    for q in sorted(var, key=lambda q: var[q][0]):
+        s, d = var[q][0], e[q][0] if e[q] else None
+        dun = ("—" if ilk else "🆕 yoktuk") if d is None else \
+            f"{d}. 🟢+{d - s}" if s < d else f"{d}. 🔴−{s - d}" if s > d else f"{d}. ⚪"
+        md.append(f"| {s}. | {dun} | {q} | {var[q][1]} |")
+    md += ["", f"## İlk {N}'ten çıktığımız aramalar ({len(cikti)})", ""] + [f"- {q} (dün {s}.)" for s, q in cikti]
+    md += ["", f"## İlk {N}'te olmadığımız aramalar ({len(yoklar)})", "", ", ".join(yoklar), ""]
+    return "\n".join(tel), "\n".join(md)
 
 
 def arama_main():
@@ -303,7 +394,6 @@ def arama_main():
         return
     sorgular = [l.strip() for l in open(os.path.join(KOK, "sorgular.txt"), encoding="utf-8") if l.strip()]
     eski = json.load(open(ARAMA, encoding="utf-8")) if os.path.exists(ARAMA) else {}
-    ilk = not eski
     yeni, hata, bas = {}, 0, time.time()
     for q in sorgular:
         try:
@@ -319,44 +409,37 @@ def arama_main():
         yeni[q] = eski.get(q)
     print(f"{len(yeni)} arama, {hata} hata, {time.time() - bas:.0f} sn")
 
-    satirlar, sayac = [], {}
-    for q in sorted(yeni, key=lambda q: (yeni[q] or [9999])[0]):
-        s, tur = arama_satir(q, eski.get(q), yeni[q], ilk)
-        sayac[tur] = sayac.get(tur, 0) + 1
-        if s:
-            satirlar.append(s)
-    ozet = (f"{len(yeni) - sayac.get('yok', 0) - sayac.get('dustu', 0)}/{len(sorgular)} aramada ilk "
-            f"{ARAMA_SAYFA * 36}'dayız. " + ("İlk ölçüm, yarından itibaren değişim." if ilk else
-            f"⬆️{sayac.get('yukari', 0)} ⬇️{sayac.get('asagi', 0)} ⚪{sayac.get('ayni', 0)} "
-            f"🆕{sayac.get('yeni', 0)} ❌{sayac.get('dustu', 0)}"))
-    if hata:
-        ozet += f"\n⚠️ {hata} arama okunamadı (dünkü değer kullanıldı)."
-    yoklar = [q for q in sorgular if not yeni.get(q) and not eski.get(q)]
-
-    with open(RAPOR, "w", encoding="utf-8") as f:
-        f.write(f"# Trendyol arama sırası — {tarih}\n\n{ozet}\n\n" + "\n".join(f"- {s}" for s in satirlar) +
-                f"\n\n## İlk {ARAMA_SAYFA * 36}'da olmadığımız aramalar ({len(yoklar)})\n\n" + ", ".join(yoklar) + "\n")
-
-    # ntfy mesajı ~3500 bayt: satırları parçalara böl
-    parcalar, cur = [], ozet + "\n"
-    for s in satirlar:
-        if len((cur + s).encode()) > 3300:
-            parcalar.append(cur)
-            cur = ""
-        cur += s + "\n"
-    parcalar.append(cur + f"\nİlk {ARAMA_SAYFA * 36}'da olmadığımız {len(yoklar)} arama: tam liste için dokun.")
-    print("\n".join(parcalar))
-    if dene:
-        return
-    # GitHub'da erken bittiyse 21:30'u (18:30 UTC) bekle
-    if os.environ.get("GITHUB_ACTIONS"):
+    # GitHub'da erken bittiyse 21:30'u (18:30 UTC) bekle; değerlendirmeler bekledikten sonra okunur (~1 dk sürer)
+    if not dene and os.environ.get("GITHUB_ACTIONS"):
         g = time.gmtime()
-        kalan = (18 * 3600 + 30 * 60) - (g.tm_hour * 3600 + g.tm_min * 60 + g.tm_sec)
+        kalan = (18 * 3600 + 29 * 60) - (g.tm_hour * 3600 + g.tm_min * 60 + g.tm_sec)
         if 0 < kalan < 3600:
             time.sleep(kalan)
+    durum = json.load(open(DURUM, encoding="utf-8")) if os.path.exists(DURUM) else {}
+    adlar = {k: v["ad"] for k, v in durum.get("Trendyol", {}).get("ilanlar", {}).items()}
+    eski_puan = json.load(open(PUAN, encoding="utf-8")) if os.path.exists(PUAN) else {}
+    puanlar, yeni_puan = puan_kontrol(eski_puan, adlar)
+
+    metin, md = aksam_rapor(sorgular, eski, yeni, puanlar if eski_puan else None, tarih)
+    if hata:
+        metin = f"⚠️ {hata} arama okunamadı (dünkü sıra kullanıldı).\n\n" + metin
+    print(metin)
+    if dene:
+        return
+    with open(RAPOR, "w", encoding="utf-8") as f:
+        f.write(md)
+    # ntfy mesajı ~4 KB: sığmazsa bölüm sınırından (boş satır) böl
+    parcalar, cur = [], ""
+    for bolum in metin.split("\n\n"):
+        if cur and len((cur + bolum).encode()) > 3300:
+            parcalar.append(cur.strip())
+            cur = ""
+        cur += bolum + "\n\n"
+    parcalar.append(cur.strip())
     for i, p in enumerate(parcalar, 1):
-        bildir(f"Arama sırası {tarih}" + (f" ({i}/{len(parcalar)})" if len(parcalar) > 1 else ""), p, 3, RAPOR_LINK)
+        bildir(f"Akşam raporu {tarih}" + (f" ({i}/{len(parcalar)})" if len(parcalar) > 1 else ""), p, 3, RAPOR_LINK)
     kaydet(ARAMA, yeni)
+    kaydet(PUAN, yeni_puan)
 
 
 def _kontrol():
@@ -380,19 +463,39 @@ def _kontrol():
         eski = {"S1": {"ad": "X", "fiyat": 1.0, "stok": "var", "url": "https://golcia.com/x-urun"}}
         assert golcia(eski) == eski
 
-        # yorum: ilk tur sessiz; sonra yeni 2★ yorum + yorumsuz 1★ puan yakalanır, 5★ sessiz
+        # yorum: ilk tur sessiz; sonra her yeni yazılı yorum (5★ dahil) ayrı bildirim, eski ve yazısız olan gelmez
         simdi = time.time() * 1000
+        link = "/golcia/mini-60-ml-p-1126286670?boutiqueId=61&merchantId=1246745"
         y1 = [{"id": 1, "rate": 5, "comment": "güzel", "product": {"title": "GOLCIA Max 777 ml"}, "createdDate": simdi}]
         ty = lambda yol, p: {"productReviews": {"content": y1}}
         satir, durum_y = yorum_kontrol(None)
         assert satir == []
-        y2 = [{"id": 2, "rate": 2, "comment": "çok  küçük", "product": {"title": "GOLCIA Mini 60 ml"}, "createdDate": simdi},
-              {"id": 3, "rate": 5, "comment": "süper", "product": {"title": "X"}, "createdDate": simdi},
+        y2 = [{"id": 3, "rate": 5, "comment": "süper", "product": {"title": "Family 527 ml"}, "createdDate": simdi},
+              {"id": 2, "rate": 2, "comment": "çok  küçük", "product": {"title": "GOLCIA Mini 60 ml", "link": link},
+               "createdDate": simdi},
+              {"id": 5, "rate": 4, "comment": " ", "product": {"title": "X"}, "createdDate": simdi},
               {"id": 4, "rate": 1, "comment": "eski", "product": {"title": "X"}, "createdDate": simdi - 9 * 86400e3}] + y1
         ty = lambda yol, p: {"productReviews": {"content": y2}}
         satir, durum_y2 = yorum_kontrol(durum_y)
-        assert satir == ["⭐⭐ Mini 60 ml: “çok küçük”"], satir
+        assert [s[0] for s in satir] == ["⭐⭐ yeni yorum: Mini 60 ml", "⭐⭐⭐⭐⭐ yeni yorum: Family 527 ml"], satir
+        assert "“çok küçük”" in satir[0][1] and satir[0][2] == 5 and satir[1][2] == 3
+        assert satir[0][3] == "https://www.trendyol.com" + link
+        assert satir[0][4] == "https://www.trendyol.com/golcia/mini-60-ml-p-1126286670/yorumlar"
         assert yorum_kontrol(durum_y2)[0] == []  # aynı yorum ikinci kez gelmez
+
+        # değerlendirme: yıldız farkı satır satır; yeni ilan numarası ilk gün sessiz; okunamayan ürün dünkü kalır
+        dagilim = {"1": {"5": 12, "4": 3, "3": 0, "2": 0, "1": 1}, "2": {"5": 1}, "9": {"5": 4}}
+        def sahte_puan(yol, p):
+            if p["contentId"] == "3":
+                raise RuntimeError()
+            return {"result": {"summary": {"ratingCounts": [{"rate": int(r), "count": n}
+                                                            for r, n in dagilim[p["contentId"]].items()]}}}
+        ty = sahte_puan
+        dun = {"1": {"ad": "Max 777 ml", "yildiz": {"5": 10, "4": 3, "3": 0, "2": 0, "1": 0}},
+               "3": {"ad": "Z", "yildiz": {"5": 1}}, "9": {"ad": "Kapandı", "yildiz": {"5": 4}}}
+        gelen, kayit = puan_kontrol(dun, {"1": "GOLCIA Max 777 ml", "2": "Yeni"})
+        assert gelen == [("Max 777 ml", ["⭐⭐⭐⭐⭐ (5 yıldız)", "⭐⭐⭐⭐⭐ (5 yıldız)", "⭐ (1 yıldız)"])], gelen
+        assert kayit["3"] == dun["3"] and kayit["2"]["yildiz"] == {"5": 1} and "9" in kayit
 
         # arama sırası: 2. sayfada 5. sırada → 41
         def sahte_ty(yol, p):
@@ -405,12 +508,22 @@ def _kontrol():
     finally:
         al, ty = gercek_al, gercek_ty
 
-    assert arama_satir("q", [10, "A"], [7, "A"], False)[1] == "yukari"
-    assert arama_satir("q", [10, "A"], [12, "A"], False)[0].startswith("🔴⬇️2 12.")
-    assert arama_satir("q", [10, "A"], [10, "A"], False)[1] == "ayni"
-    assert arama_satir("q", None, [10, "A"], False)[1] == "yeni"
-    assert arama_satir("q", [10, "A"], None, False)[1] == "dustu"
-    assert arama_satir("q", None, None, False) == (None, "yok")
+    # akşam raporu: dünle karşılaştırma bölümleri
+    sorg = ["a", "b", "c", "d", "e", "f"]
+    dun_a = {"a": [10, "X"], "b": [5, "X"], "c": [3, "X"], "d": None, "e": [50, "X"], "f": None}
+    bug_a = {"a": [2, "X"], "b": [9, "X"], "c": [3, "X"], "d": [30, "X"], "e": None, "f": None}
+    tel, md = aksam_rapor(sorg, dun_a, bug_a, [("Max 777 ml", ["⭐⭐⭐⭐ (4 yıldız)"])], "13.12.2026")
+    for parca in ["⭐ DEĞERLENDİRMELER (dünkü rapordan beri): 1\nMax 777 ml (1)\n⭐⭐⭐⭐ (4 yıldız)",
+                  "4 aramada ilk 144 üründeyiz (dün 4).", "🟢 1 aramada yükseldik", "🔴 1 aramada düştük",
+                  "⚪ 1 aramada aynı kaldık", "🆕 1 aramada yeni girdik", "❌ 1 aramada ilk 144'ten çıktık",
+                  "2. sıra · a (dün 10.)", "a: 10. → 2. sıra", "b: 5. → 9. sıra", "d: 30. sıra", "e: dün 50."]:
+        assert parca in tel, (parca, tel)
+    assert md.startswith("# GOLCIA akşam raporu — 13.12.2026") and "| 2. | 10. 🟢+8 | a | X |" in md
+    assert "| 9. | 5. 🔴−4 | b | X |" in md and "| 30. | 🆕 yoktuk | d | X |" in md and md.rstrip().endswith("f")
+    tel, md = aksam_rapor(sorg, {}, bug_a, None, "13.12.2026")  # ilk ölçüm
+    assert "İlk kayıt alındı" in tel and "Dünden bugüne" not in tel and "dün" not in tel.split("SIRASI")[1], tel
+    assert "Yeni değerlendirme yok." in aksam_rapor(sorg, dun_a, bug_a, [], "x")[0]
+    assert urun_kisa("Mega Pack V Mikrodalgaya ve Buzluğa Uygun 20'li Saklama Kabı Seti 9,7 lt") == "Mega Pack V Mikrodalgaya ve…"
     print("kontrol tamam")
 
 
