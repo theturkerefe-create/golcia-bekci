@@ -1,9 +1,15 @@
 {
  "1 litre saklama": null,
- "1 litre saklama kabı": null,
+ "1 litre saklama kabı": [
+  1,
+  "Max 800 ml"
+ ],
  "1 litrelik saklama kabı": null,
  "1 lt saklama": null,
- "1 lt saklama kabı": null,
+ "1 lt saklama kabı": [
+  7,
+  "Buzluk Kabı 777 ml"
+ ],
  "1,75 l saklama kabı": null,
  "10 adet saklama": null,
  "10 kg saklama kabı": null,
@@ -13,20 +19,20 @@
  "10 lt saklama kabı": null,
  "10 lt saklama kutusu": null,
  "10 lu saklama": [
-  9,
+  7,
   "Max 962 ml"
  ],
  "10 lu saklama kabı": [
-  10,
-  "Buzluk Kabı 777 ml"
+  1,
+  "Max 800 ml"
  ],
  "100 litre saklama kabı": null,
  "100 litre saklama kutusu": null,
  "100 lt saklama kabı": null,
  "100 lt saklama kutusu": null,
  "1000 ml saklama": [
-  34,
-  "Max 962 ml"
+  5,
+  "Max 800 ml"
  ],
  "1000ml saklama kabı": [
   31,
@@ -34,49 +40,64 @@
  ],
  "10lt saklama kabı": null,
  "10lu saklama": [
-  15,
-  "Buzluk Kabı 777 ml"
+  3,
+  "Max 800 ml"
  ],
  "10lu saklama kabı": [
-  3,
-  "Buzluk Kabı 777 ml"
+  6,
+  "Mini 100 ml"
  ],
  "12 litre saklama kabı": null,
  "12 lt plastik saklama kabı": null,
- "12 saklama kabı": null,
+ "12 saklama kabı": [
+  4,
+  "Buzluk Kabı 777 ml"
+ ],
  "120 litre saklama kabı": null,
  "120 lt plastik saklama kabı": null,
  "120 lt saklama kabı": null,
- "12li saklama kabı": null,
+ "12li saklama kabı": [
+  2,
+  "Buzluk Kabı 777 ml"
+ ],
  "13 litre saklama kabı": null,
  "15 litre saklama kabı": null,
  "15 lt saklama kabı": null,
  "16 lt saklama kabı": null,
- "2 bölmeli saklama kabı": null,
+ "2 bölmeli saklama kabı": [
+  1,
+  "Max 800 ml"
+ ],
  "2 litre saklama": null,
  "2 litrelik saklama kabı": null,
  "20 adet saklama": null,
  "20 cc sos kabı": [
-  50,
+  49,
   "Mini 100 ml"
  ],
  "20 li saklama": [
-  17,
+  11,
   "20'li Aşure Seti 220 ml"
  ],
  "20 litre saklama kutusu": null,
  "20li saklama": [
-  17,
+  11,
   "20'li Aşure Seti 220 ml"
  ],
  "20li saklama kabı": [
-  9,
+  11,
   "20'li Aşure Seti 220 ml"
  ],
  "25 litre saklama kabı": null,
  "25 litre saklama kutusu": null,
- "3 bölmeli saklama kabı": null,
- "3 lü saklama kabı": null,
+ "3 bölmeli saklama kabı": [
+  3,
+  "Max 962 ml"
+ ],
+ "3 lü saklama kabı": [
+  13,
+  "Max 800 ml"
+ ],
  "3'lü emaye saklama kabı": null,
  "3'lü çelik saklama kabı": null,
  "3.5 litre saklama kabı": null,
@@ -85,69 +106,114 @@
   50,
   "Mega Pack I Mikrodalgaya ve…"
  ],
- "3lü saklama kabı": null,
+ "3lü saklama kabı": [
+  9,
+  "Max 962 ml"
+ ],
  "4 berry saklama kabı": null,
- "4 bölmeli saklama kabı": null,
+ "4 bölmeli saklama kabı": [
+  2,
+  "Buzluk Kabı 777 ml"
+ ],
  "4 litre saklama kabı": null,
- "4 litrelik saklama kabı": null,
- "4 lt saklama kabı": null,
- "4 lü saklama kabı": null,
+ "4 litrelik saklama kabı": [
+  2,
+  "Buzluk Kabı 777 ml"
+ ],
+ "4 lt saklama kabı": [
+  3,
+  "Buzluk Kabı 777 ml"
+ ],
+ "4 lü saklama kabı": [
+  2,
+  "Buzluk Kabı 777 ml"
+ ],
  "48 saklama kabı": null,
  "5 kilo saklama kabı": null,
  "5 l saklama kabı": null,
  "5 li saklama kabı": [
-  53,
-  "Max 962 ml"
+  1,
+  "Max 800 ml"
  ],
- "5 litre saklama kabı": null,
- "5 litrelik saklama kabı": null,
- "5 lt saklama kabı": null,
+ "5 litre saklama kabı": [
+  3,
+  "Family 527 ml"
+ ],
+ "5 litrelik saklama kabı": [
+  14,
+  "Buzluk Kabı 777 ml"
+ ],
+ "5 lt saklama kabı": [
+  13,
+  "Family 527 ml"
+ ],
  "5'li saklama kabı": null,
  "50 adet saklama": null,
  "50 litre saklama kabı": null,
  "50 lt plastik saklama kabı": null,
  "500 ml saklama": [
-  67,
+  11,
   "Buzluk Kabı 777 ml"
  ],
- "500 ml saklama kabı": null,
+ "500 ml saklama kabı": [
+  3,
+  "Buzluk Kabı 777 ml"
+ ],
  "500ml saklama kabı": [
-  22,
+  25,
   "Buzluk Kabı 777 ml"
  ],
- "6 litre saklama kabı": null,
- "6 lt saklama kabı": null,
- "6 lı saklama kabı": null,
- "6 saklama kabı": null,
+ "6 litre saklama kabı": [
+  4,
+  "Buzluk Kabı 777 ml"
+ ],
+ "6 lt saklama kabı": [
+  10,
+  "Buzluk Kabı 777 ml"
+ ],
+ "6 lı saklama kabı": [
+  6,
+  "Max 800 ml"
+ ],
+ "6 saklama kabı": [
+  5,
+  "Buzluk Kabı 777 ml"
+ ],
  "6'lı saklama kabı": null,
  "6lı erzak saklama kabı": null,
  "6lı saklama kabı": null,
- "7 lt saklama kabı": null,
+ "7 lt saklama kabı": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
  "7.5 litre saklama kabı": null,
  "70 litre saklama kabı": null,
  "70 lt saklama kabı": null,
- "700 ml saklama kabı": [
-  46,
-  "Buzluk Kabı 777 ml"
- ],
+ "700 ml saklama kabı": null,
  "750 ml saklama": [
-  16,
+  3,
   "Buzluk Kabı 777 ml"
  ],
  "8 bölmeli kapaklı kilit taşınabilir saklama kabı": null,
- "8 bölmeli saklama kabı": null,
- "8 lt saklama kabı": null,
+ "8 bölmeli saklama kabı": [
+  38,
+  "Midi 220 ml"
+ ],
+ "8 lt saklama kabı": [
+  1,
+  "Max 800 ml"
+ ],
  "80 cc sos kabı": [
-  21,
+  16,
   "Mini 100 ml"
  ],
  "80 litre saklama kabı": null,
  "800 ml saklama kabı": [
-  25,
+  30,
   "Buzluk Kabı 777 ml"
  ],
  "9 lt saklama kabı": [
-  7,
+  8,
   "Mega 6'lı Silikon Contalı…"
  ],
  "9 parça çelik kase seti": null,
@@ -164,170 +230,230 @@
  "akasya salata kasesi": null,
  "amboss çelik saklama kabı": null,
  "anne sütü saklama kabı": [
-  34,
+  33,
   "Mini 100 ml"
  ],
  "aryıldız saklama kabı": null,
  "ayaklı salata kasesi": null,
  "ayaklı servis kasesi": null,
  "aşure kabı": [
-  40,
+  55,
   "20'li Aşure Seti 220 ml"
  ],
- "baharat saklama kabı": null,
+ "baharat saklama kabı": [
+  22,
+  "Max 800 ml"
+ ],
  "baklagil saklama kabı": null,
- "bakliyat saklama kabı": null,
+ "bakliyat saklama kabı": [
+  20,
+  "Max 962 ml"
+ ],
  "bakliyat saklama kabı 2 litre": null,
  "bakliyat saklama kabı 2000ml": null,
  "bakliyat saklama kabı büyük": null,
  "bakliyat saklama kabı büyük boy": null,
  "bakliyat saklama kabı orta boy": null,
- "bakliyat saklama kapları": null,
+ "bakliyat saklama kapları": [
+  63,
+  "Max 962 ml"
+ ],
  "bal kabı": null,
- "bal saklama kabi": null,
+ "bal saklama kabi": [
+  11,
+  "Max 800 ml"
+ ],
  "balmumlu ekmek saklama torbası": null,
  "bambu kapaklı saklama kabı": null,
  "bebek buz kalıbı": null,
  "bebek ek gıda": null,
  "bebek ek gıda malzemeleri": null,
  "bebek maması saklama": null,
- "bebek maması saklama kabı": null,
+ "bebek maması saklama kabı": [
+  3,
+  "Max 800 ml"
+ ],
  "beko derin dondurucu": null,
  "beslenme kabı": null,
  "beslenme kabı vagon life": null,
  "beslenme saklama": null,
- "beslenme saklama kabı": null,
+ "beslenme saklama kabı": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
  "beslenme çantası ve kabı": null,
- "bpa free saklama kabı": null,
+ "bpa free saklama kabı": [
+  4,
+  "Family 527 ml"
+ ],
  "buz kalıbı kapaklı": [
-  57,
+  59,
   "Buz Kalıbı Kapaklı 3'lü Set…"
  ],
  "buzdolabı dolap içi düzenleyici": null,
  "buzdolabı düzenleyici": null,
  "buzdolabı düzenleyici içecek": null,
  "buzdolabı düzenleyici saklama": null,
- "buzdolabı düzenleyici saklama kabı": null,
+ "buzdolabı düzenleyici saklama kabı": [
+  17,
+  "Max 800 ml"
+ ],
  "buzdolabı düzenleyici sebzelik": null,
  "buzdolabı içi düzenleyici": null,
  "buzdolabı içi düzenleyici organizer kapaklı": null,
  "buzdolabı yumurtalık düzenleyici": null,
  "buzdolabı şişe düzenleyici": null,
- "buzluk düzenleyici saklama kabı": null,
+ "buzluk düzenleyici saklama kabı": [
+  6,
+  "Max 800 ml"
+ ],
  "buzluk erzak kabı": null,
  "buzluk et suyu kabı": null,
  "buzluk için saklama kabı": [
-  25,
+  2,
   "Buzluk Kabı 777 ml"
  ],
  "buzluk kabı": [
+  4,
+  "Max 800 ml"
+ ],
+ "buzluk kalıbı": null,
+ "buzluk saklama kabı": [
+  13,
+  "Buzluk Kabı 777 ml"
+ ],
+ "buzluk saklama kabı büyük": [
   29,
   "Buzluk Kabı 777 ml"
  ],
- "buzluk kalıbı": null,
- "buzluk saklama kabı": null,
- "buzluk saklama kabı büyük": [
-  16,
-  "Buzluk Kabı 777 ml"
- ],
  "buzluk saklama kabı büyük boy": [
-  5,
+  12,
   "Buzluk Kabı 777 ml"
  ],
- "buzluk saklama kabı düzenleyici": null,
+ "buzluk saklama kabı düzenleyici": [
+  6,
+  "Max 800 ml"
+ ],
  "buzluk saklama kabı plastik": [
-  33,
+  1,
+  "Max 800 ml"
+ ],
+ "buzluk saklama kapları": [
+  13,
   "Buzluk Kabı 777 ml"
  ],
- "buzluk saklama kapları": null,
  "buzluk sos kabı": null,
  "bölmeli beslenme kabı": null,
  "bölmeli kahvaltılık saklama kabı": null,
  "bölmeli saklama": null,
- "bölmeli saklama kabı": null,
+ "bölmeli saklama kabı": [
+  16,
+  "Max 800 ml"
+ ],
  "bölmeli saklama kapları": null,
  "bölmeli saklama kutusu": null,
- "bölmeli yemek saklama kabı": null,
- "bölmeli çelik beslenme kabı": null,
- "börek taşıma kabı": null,
- "büyük boy saklama kabı": null,
- "büyük boy çelik saklama kabı": null,
- "büyük boy şeffaf saklama kabı": [
-  14,
+ "bölmeli yemek saklama kabı": [
+  12,
   "Buzluk Kabı 777 ml"
  ],
+ "bölmeli çelik beslenme kabı": null,
+ "börek taşıma kabı": null,
+ "büyük boy saklama kabı": [
+  7,
+  "Max 800 ml"
+ ],
+ "büyük boy çelik saklama kabı": null,
+ "büyük boy şeffaf saklama kabı": [
+  1,
+  "Max 800 ml"
+ ],
  "büyük buzluk kabı": null,
- "büyük saklama kabı": null,
+ "büyük saklama kabı": [
+  18,
+  "Max 800 ml"
+ ],
  "cekmece içi düzenleyici kaşıklık": null,
  "cesil pasta ekipmanlari": null,
  "contalı saklama": [
-  105,
+  137,
   "Mega 6'lı Silikon Contalı…"
  ],
- "contalı saklama kabı": null,
+ "contalı saklama kabı": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
  "damalı saklama kabı": null,
  "derin dondurucu": null,
  "derin dondurucu dolabı": null,
  "derin dondurucu için saklama kabı": [
-  17,
-  "Buzluk Kabı 777 ml"
+  1,
+  "Max 800 ml"
  ],
  "derin dondurucu kabı": null,
  "derin dondurucu saklama": null,
  "derin dondurucu saklama kabı": [
-  16,
-  "Buzluk Kabı 777 ml"
+  6,
+  "Family 527 ml"
  ],
  "derin dondurucu sandık": null,
  "derin dondurucu örtüsü": null,
  "derin dondurucuya uygun saklama kabı": [
-  19,
-  "Buzluk Kabı 777 ml"
+  1,
+  "Max 800 ml"
  ],
- "desenli saklama kabı": null,
+ "desenli saklama kabı": [
+  1,
+  "Max 800 ml"
+ ],
  "difriz": null,
  "difriz saklama kabı": [
-  28,
-  "Buzluk Kabı 777 ml"
+  6,
+  "Family 527 ml"
  ],
  "dikdörtgen büyük plastik kap": null,
  "dikdörtgen erzak saklama kabı": [
-  22,
+  1,
   "Buzluk Kabı 777 ml"
  ],
  "dikdörtgen pasta saklama kabı": [
-  28,
+  112,
   "Kek ve Pasta Taşıma Kabı 30 cm"
  ],
  "dikdörtgen plastik kutu": null,
  "dikdörtgen plastik saklama kabı": [
-  18,
+  1,
   "Buzluk Kabı 777 ml"
  ],
  "dikdörtgen saklama": [
-  100,
+  6,
   "Buzluk Kabı 777 ml"
  ],
  "dikdörtgen saklama kabı": [
-  11,
+  1,
   "Buzluk Kabı 777 ml"
  ],
  "dikdörtgen saklama kutusu": null,
  "dikey derin dondurucu": null,
  "dilim pasta kabı": null,
- "diş fırçası saklama kabı": null,
+ "diş fırçası saklama kabı": [
+  27,
+  "Max 800 ml"
+ ],
  "diş saklama kabı": null,
  "dolap içi düzenleyici kaşıklık": null,
- "dolap içi saklama kabı": null,
+ "dolap içi saklama kabı": [
+  6,
+  "Buzluk Kabı 777 ml"
+ ],
  "dondurucu": null,
  "dondurucu kabı": [
-  11,
-  "Mini 100 ml"
+  5,
+  "Buzluk Kabı 777 ml"
  ],
  "dondurucu kabı 0": null,
  "dondurucu kabı 1": null,
  "dondurucu kabı 2": [
-  12,
+  5,
   "20'li Aşure Seti 220 ml"
  ],
  "dondurucu kabı 3": [
@@ -335,35 +461,41 @@
   "Vakumlu Kapaklı Saklama…"
  ],
  "dondurucu kabı 4": [
-  6,
+  3,
   "20'li Aşure Seti 220 ml"
  ],
- "dondurucu kabı 5": null,
+ "dondurucu kabı 5": [
+  118,
+  "Vakumlu Kapaklı Saklama…"
+ ],
  "dondurucu kabı 6": null,
  "dondurucu kabı 7": null,
  "dondurucu kabı 8": null,
  "dondurucu kabı 9": [
-  14,
+  22,
   "3'lü Dikdörtgen Saklama Kabı Seti 5,9 Litre"
  ],
  "dondurucu kapları": [
-  51,
+  7,
   "Max 962 ml"
  ],
  "dondurucu saklama": [
-  14,
+  6,
   "Buzluk Kabı 777 ml"
  ],
  "dondurucu saklama kabı": [
-  24,
-  "Buzluk Kabı 777 ml"
+  5,
+  "Max 962 ml"
  ],
  "dondurucuya uygun saklama kabı": [
   10,
-  "Buzluk Kabı 777 ml"
+  "Mini 100 ml"
  ],
  "düzenleyici": null,
- "ek gıda saklama kabı": null,
+ "ek gıda saklama kabı": [
+  11,
+  "Mini 100 ml"
+ ],
  "ekmek kutusu": null,
  "ekmek kutusu sepeti": null,
  "ekmek saklama": null,
@@ -382,120 +514,174 @@
  "english home emaye saklama kabı": null,
  "erzak": null,
  "erzak dolabı": null,
- "erzak kabı": null,
+ "erzak kabı": [
+  61,
+  "Max 800 ml"
+ ],
  "erzak kavanozu": null,
  "erzak kiler dolabı": null,
- "erzak saklama kabı": null,
+ "erzak saklama kabı": [
+  5,
+  "Max 800 ml"
+ ],
  "erzak saklama kabı 10 litre": null,
- "erzak saklama kabı 18 li": null,
+ "erzak saklama kabı 18 li": [
+  3,
+  "Max 800 ml"
+ ],
  "erzak saklama kabı 2 litre": null,
- "erzak saklama kabı 2 lt": null,
- "erzak saklama kabı 24 lü": null,
+ "erzak saklama kabı 2 lt": [
+  2,
+  "Buzluk Kabı 777 ml"
+ ],
+ "erzak saklama kabı 24 lü": [
+  3,
+  "Buzluk Kabı 777 ml"
+ ],
  "erzak saklama kabı 3 litre": null,
- "erzak saklama kabı 6 litre": null,
- "erzak saklama kabı 6 lı": null,
- "erzak saklama kabı küçük boy": null,
+ "erzak saklama kabı 6 litre": [
+  4,
+  "Buzluk Kabı 777 ml"
+ ],
+ "erzak saklama kabı 6 lı": [
+  6,
+  "Max 800 ml"
+ ],
+ "erzak saklama kabı küçük boy": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
  "erzak saklama kabı seti": [
-  37,
-  "Mini 100 ml"
+  1,
+  "Buzluk Kabı 777 ml"
  ],
- "erzak saklama kapları": null,
+ "erzak saklama kapları": [
+  11,
+  "Max 800 ml"
+ ],
  "et saklama": [
-  105,
+  90,
   "Mini 100 ml"
  ],
- "et suyu kabı": null,
+ "et suyu kabı": [
+  2,
+  "Mini 100 ml"
+ ],
  "et suyu kapları": [
-  79,
+  3,
   "Mini 100 ml"
  ],
- "et suyu saklama": null,
+ "et suyu saklama": [
+  4,
+  "Mini 100 ml"
+ ],
  "et suyu saklama kabı": [
-  52,
+  4,
   "Mini 100 ml"
  ],
- "etiketli erzak saklama kabı": null,
- "etiketli saklama kabı": null,
+ "etiketli erzak saklama kabı": [
+  3,
+  "Buzluk Kabı 777 ml"
+ ],
+ "etiketli saklama kabı": [
+  3,
+  "Buzluk Kabı 777 ml"
+ ],
  "fresco saklama kabı": [
-  49,
+  54,
   "Buzluk Kabı 777 ml"
  ],
  "freshlife saklama kabı": null,
  "fırında sütlaç kabı": null,
- "geniş saklama kabı": null,
- "glasslock saklama kabı": [
-  53,
-  "Family 527 ml"
+ "geniş saklama kabı": [
+  1,
+  "Max 800 ml"
  ],
- "gri saklama kabı": null,
- "gıda saklama kabı": [
-  97,
+ "glasslock saklama kabı": [
+  3,
   "Buzluk Kabı 777 ml"
+ ],
+ "gri saklama kabı": [
+  7,
+  "Buzluk Kabı 777 ml"
+ ],
+ "gıda saklama kabı": [
+  10,
+  "Max 800 ml"
  ],
  "hamur kabı": null,
  "hamur karıştırma kabı": null,
  "hamur mayalama kabı": null,
- "hamur yoğurma kabı": null,
- "hamur yoğurma kabı kapaklı": null,
+ "hamur yoğurma kabı": [
+  123,
+  "Mikser Kabı Kapaklı 1600 ml"
+ ],
+ "hamur yoğurma kabı kapaklı": [
+  85,
+  "Mikser Kabı Kapaklı 1600 ml"
+ ],
  "hamur çırpma kabı": null,
  "hascevher saklama kabı": null,
  "hascevher çantalı saklama kabı": null,
  "hascevher çelik saklama kabı": null,
  "hava geçirmez saklama kabı": [
-  35,
-  "Buzluk Kabı 777 ml"
+  1,
+  "Max 800 ml"
  ],
  "ikea kilitli saklama kabı": null,
  "ikea saklama kabı": null,
  "iki bölmeli": null,
  "iki bölmeli kirli sepeti": null,
- "iki bölmeli saklama kabı": null,
+ "iki bölmeli saklama kabı": [
+  4,
+  "Max 800 ml"
+ ],
  "iki bölmeli çerezlik": null,
  "iki katlı saklama kabı": null,
  "ilik suyu saklama kabı": null,
- "istiflenebilir saklama kabı": [
-  88,
-  "3'lü Dikdörtgen Saklama Kabı Seti 5,9 Litre"
- ],
+ "istiflenebilir saklama kabı": null,
  "isıtıcılı sefer tası": null,
  "isıtılabilir saklama kabı": [
-  10,
-  "Buzluk Kabı 777 ml"
+  1,
+  "Max 800 ml"
  ],
  "jumbo saklama kabı": null,
  "kahvaltı saklama kabı seti": [
-  92,
-  "Buzluk Kabı 777 ml"
+  3,
+  "Max 800 ml"
  ],
  "kahvaltı saklama kapları": null,
  "kahvaltılık": null,
  "kahvaltılık kapaklı kase": null,
  "kahvaltılık saklama": null,
  "kahvaltılık saklama kabi": [
-  43,
-  "Mini 100 ml"
+  15,
+  "Buzluk Kabı 777 ml"
  ],
  "kahvaltılık saklama kabi porselen": null,
  "kahvaltılık saklama kabı": [
-  43,
-  "Mini 100 ml"
+  15,
+  "Buzluk Kabı 777 ml"
  ],
- "kahvaltılık saklama kabı seti": null,
+ "kahvaltılık saklama kabı seti": [
+  7,
+  "Buzluk Kabı 777 ml"
+ ],
  "kahvaltılık saklama kapları": [
-  45,
-  "Mini 100 ml"
+  4,
+  "Buzluk Kabı 777 ml"
  ],
  "kahvaltılık saklama seti": null,
  "kahvaltılık seti": null,
  "kahvaltılık sunumluk": null,
  "kap kek kutusu": null,
  "kap küçük": [
-  16,
+  1,
   "Mini 100 ml"
  ],
  "kapaklı buz": null,
  "kapaklı buz kalıbı": [
-  57,
+  59,
   "Buz Kalıbı Kapaklı 3'lü Set…"
  ],
  "kapaklı buzdolabı": null,
@@ -503,45 +689,57 @@
  "kapaklı buzdolabı içi düzenleyici": null,
  "kapaklı buzluk kabı": null,
  "kapaklı buzluk saklama kabı": [
-  18,
+  2,
   "Buzluk Kabı 777 ml"
  ],
- "kapaklı büyük saklama kabı": null,
+ "kapaklı büyük saklama kabı": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
  "kapaklı büyük saklama kutusu": null,
  "kapaklı dolap": null,
- "kapaklı ekmek kutusu": [
-  126,
-  "Gıda ile Temasa Uygun Ekmek…"
- ],
+ "kapaklı ekmek kutusu": null,
  "kapaklı hasır sepet": null,
  "kapaklı kahvaltılık": null,
- "kapaklı kap": null,
+ "kapaklı kap": [
+  8,
+  "Buzluk Kabı 777 ml"
+ ],
  "kapaklı karton çorba kasesi": null,
  "kapaklı kase": null,
  "kapaklı kase plastik": null,
- "kapaklı kek saklama kabı": [
-  115,
-  "20'li Aşure Seti 220 ml"
- ],
+ "kapaklı kek saklama kabı": null,
  "kapaklı kitaplık": null,
  "kapaklı kutu": null,
  "kapaklı kutu organizer": null,
  "kapaklı küçük dolap": null,
  "kapaklı küçük saklama kabı": [
-  7,
+  2,
   "Mini 100 ml"
  ],
  "kapaklı mini saklama kabı": [
-  13,
+  7,
   "Mini 100 ml"
  ],
  "kapaklı pasta kabı": null,
  "kapaklı plastik magnolya kasesi": null,
- "kapaklı plastik saklama kabı": null,
- "kapaklı plastik tatlı kabı": null,
+ "kapaklı plastik saklama kabı": [
+  4,
+  "Family 527 ml"
+ ],
+ "kapaklı plastik tatlı kabı": [
+  4,
+  "20'li Aşure Seti 220 ml"
+ ],
  "kapaklı plastik tatlı kasesi": null,
- "kapaklı saklama": null,
- "kapaklı saklama kabı": null,
+ "kapaklı saklama": [
+  30,
+  "Buzluk Kabı 777 ml"
+ ],
+ "kapaklı saklama kabı": [
+  5,
+  "Max 962 ml"
+ ],
  "kapaklı saklama kutusu": null,
  "kapaklı sepet": null,
  "kapaklı silikon buz kalıbı": null,
@@ -555,10 +753,16 @@
  "kapaklı çırpma kabı": null,
  "kapaklı şeffaf buzdolabı organizeri": null,
  "karaca ekmek kutusu": null,
- "kare erzak saklama kabı": null,
+ "kare erzak saklama kabı": [
+  5,
+  "Buzluk Kabı 777 ml"
+ ],
  "kare kahvaltılık saklama kabı": null,
  "kare saklama": null,
- "kare saklama kabı": null,
+ "kare saklama kabı": [
+  5,
+  "Buzluk Kabı 777 ml"
+ ],
  "kare tatlı kabı": null,
  "karıştırma kabı": null,
  "karıştırma kasesi": null,
@@ -576,14 +780,14 @@
  "kek taşıma": null,
  "kek taşıma kabı": null,
  "kek çırpma kabı": [
-  22,
+  18,
   "Mikser Kabı Kapaklı 1600 ml"
  ],
  "kemik suyu kabı": null,
  "kemik suyu saklama kabı": null,
  "kendinden kapaklı dondurucu kabı": [
-  23,
-  "Family 527 ml"
+  1,
+  "Max 800 ml"
  ],
  "kepçelik kaşıklık düzenleyici": null,
  "ketçap mayonez kabı": null,
@@ -591,54 +795,75 @@
  "kilitli erzak saklama kabı": null,
  "kilitli kapaklı": null,
  "kilitli kapaklı kutu": null,
- "kilitli kapaklı saklama kabı": null,
+ "kilitli kapaklı saklama kabı": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
  "kilitli kapaklı saklama kutusu": null,
  "kilitli metal saklama kutusu": null,
- "kilitli plastik saklama kabı": null,
+ "kilitli plastik saklama kabı": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
  "kilitli saklama": null,
- "kilitli saklama kabı": null,
+ "kilitli saklama kabı": [
+  12,
+  "Max 800 ml"
+ ],
  "kilitli saklama kutusu": null,
  "kilitli saklama poşeti": null,
  "kilitli sızdırmaz saklama kabı": [
-  5,
+  7,
   "Buzluk Kabı 777 ml"
  ],
  "kullan at saklama kabı": [
-  41,
+  4,
   "Buzluk Kabı 777 ml"
  ],
- "kuru bakliyat saklama kabı": null,
+ "kuru bakliyat saklama kabı": [
+  29,
+  "Max 800 ml"
+ ],
  "kuru erzak saklama kabı": null,
- "kuru gıda saklama kabı": null,
- "kuru yiyecek saklama kabı": null,
+ "kuru gıda saklama kabı": [
+  6,
+  "Max 800 ml"
+ ],
+ "kuru yiyecek saklama kabı": [
+  11,
+  "Buzluk Kabı 777 ml"
+ ],
  "köfte saklama kabı": null,
- "küçük boy saklama kabı": null,
+ "küçük boy saklama kabı": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
  "küçük buzluk kapları": null,
  "küçük kap": [
-  20,
+  1,
   "Mini 100 ml"
  ],
  "küçük kapaklı kutu": null,
  "küçük kapaklı plastik kap": [
-  30,
-  "Mini 100 ml"
+  1,
+  "Buzluk Kabı 777 ml"
  ],
  "küçük kaplar": [
-  16,
+  1,
   "Buzluk Kabı 777 ml"
  ],
  "küçük metal saklama kutusu": null,
  "küçük plastik kap": [
-  18,
-  "Mini 100 ml"
+  2,
+  "Buzluk Kabı 777 ml"
  ],
  "küçük saklama": [
-  33,
+  17,
   "Mini 100 ml"
  ],
  "küçük saklama kabı": [
-  7,
-  "Mini 100 ml"
+  3,
+  "Max 800 ml"
  ],
  "küçük saklama kutusu": null,
  "küçük çelik saklama kabı": null,
@@ -651,13 +876,16 @@
  "lav tokyo saklama kabı": null,
  "lav yuvarlak saklama kabı": null,
  "lock fresh saklama kabı": [
-  14,
-  "Buzluk Kabı 777 ml"
+  3,
+  "Family 527 ml"
  ],
  "madame coco saklama kabı": null,
  "mama kaşığı saklama kutusu": null,
  "mama saklama": null,
- "mama saklama kabı": null,
+ "mama saklama kabı": [
+  87,
+  "Midi 220 ml"
+ ],
  "mama saklama kavanozu": null,
  "mama saklama kutusu": null,
  "mamakido": null,
@@ -676,211 +904,244 @@
  "mika pasta kabı": null,
  "mika plastik kare kap": null,
  "mika salata kabı": [
-  142,
+  128,
   "Mini 60 ml"
  ],
  "mikrodalga fırın isıtma kabı": null,
  "mikrodalga fırın kabı": null,
  "mikrodalga kabı": [
-  15,
+  3,
   "Family 527 ml"
  ],
  "mikrodalga mısır patlatma kabı": [
-  29,
+  26,
   "Mini 100 ml"
  ],
  "mikrodalga saklama": [
-  25,
-  "Buzluk Kabı 777 ml"
+  7,
+  "Max 800 ml"
  ],
  "mikrodalga saklama kabı": [
-  13,
-  "Buzluk Kabı 777 ml"
+  1,
+  "Max 800 ml"
  ],
  "mikrodalga uyumlu saklama kabı": [
-  15,
+  1,
   "Buzluk Kabı 777 ml"
  ],
  "mikrodalga uyumlu yemek kabı": [
-  6,
-  "Buzluk Kabı 777 ml"
+  7,
+  "Mini 100 ml"
  ],
  "mikrodalga yemek kabı": [
   5,
-  "Buzluk Kabı 777 ml"
+  "Mini 100 ml"
  ],
  "mikrodalga ısıtma kabı": [
-  22,
+  25,
   "Family 527 ml"
  ],
  "mikrodalgaya uygun saklama kabı": [
-  13,
+  1,
   "Family 527 ml"
  ],
  "mini buzluk saklama kabı": [
-  28,
-  "Mini 100 ml"
+  2,
+  "Max 962 ml"
  ],
  "mini derin dondurucu": null,
- "mini kap": null,
+ "mini kap": [
+  1,
+  "Mini 100 ml"
+ ],
  "mini kapaklı kutu": null,
  "mini kaplar": [
-  23,
+  16,
   "Mini 100 ml"
  ],
  "mini kek kapsülü": null,
  "mini plastik kap": [
-  30,
+  7,
   "Mini 100 ml"
  ],
  "mini saklama": [
-  22,
-  "Mini 100 ml"
- ],
- "mini saklama kabı": [
-  15,
-  "Mini 100 ml"
- ],
- "mini saklama kabı sosluk": [
   14,
   "Mini 100 ml"
  ],
+ "mini saklama kabı": [
+  1,
+  "Max 800 ml"
+ ],
+ "mini saklama kabı sosluk": [
+  8,
+  "Mini 100 ml"
+ ],
  "mini sos kabı": [
-  11,
+  6,
   "Mini 100 ml"
  ],
  "minik plastik kap": [
-  32,
+  7,
   "Mini 100 ml"
  ],
  "minik saklama kabı": [
-  25,
-  "Mini 100 ml"
+  2,
+  "Max 800 ml"
  ],
  "minik saklama kabı plastik": [
-  22,
-  "Family 527 ml"
+  1,
+  "Max 800 ml"
  ],
  "minik saklama kapları": [
-  25,
-  "Mini 100 ml"
+  2,
+  "Max 800 ml"
  ],
  "minik sos kabı": [
-  12,
+  6,
   "Mini 100 ml"
  ],
  "muhallebi kabı": [
-  21,
-  "20'li Aşure Seti 220 ml"
+  1,
+  "Max 800 ml"
  ],
  "mutlu pastacılık ve malzemeleri": null,
  "nandy home saklama kabı": null,
  "nehir saklama kabı": null,
  "nehir çelik saklama kabı": null,
  "no frost saklama kabı": [
-  37,
-  "Max 962 ml"
+  2,
+  "Buzluk Kabı 777 ml"
  ],
  "nofrost saklama kabı": [
-  39,
-  "Max 962 ml"
+  2,
+  "Buzluk Kabı 777 ml"
  ],
  "okul saklama kabı": null,
  "orta boy saklama": null,
- "orta boy saklama kabı": null,
+ "orta boy saklama kabı": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
  "oxo saklama kabı": null,
  "paslanmaz çelik saklama kabı": null,
- "pasta kabı": [
-  75,
-  "Kek ve Pasta Taşıma Kabı 30 cm"
+ "pasta kabı": null,
+ "pasta kek saklama kabı": [
+  1,
+  "Max 800 ml"
  ],
- "pasta kek saklama kabı": null,
  "pasta saklama": null,
  "pasta saklama kabı": [
-  119,
-  "Midi 220 ml"
+  1,
+  "Max 800 ml"
  ],
  "pasta saklama kutusu": null,
  "pasta taşıma": null,
  "pasta taşıma kabı": [
-  11,
+  57,
   "Kek ve Pasta Taşıma Kabı 30 cm"
  ],
  "pasta taşıma kartonu": null,
  "pasta taşıma kutusu": [
-  68,
+  138,
   "Kek ve Pasta Taşıma Kabı 30 cm"
  ],
  "pasta taşıma çantası": null,
  "patates soğan saklama kabı hobby life": null,
  "peynir saklama": null,
- "peynir saklama kabı": null,
+ "peynir saklama kabı": [
+  8,
+  "Max 800 ml"
+ ],
  "piknik seti saklama kabı": [
-  79,
-  "Buzluk Kabı 777 ml"
+  3,
+  "Max 800 ml"
  ],
  "plastik dikdörtgen kap": [
-  24,
+  1,
   "Buzluk Kabı 777 ml"
  ],
- "plastik erzak saklama kabı": null,
+ "plastik erzak saklama kabı": [
+  8,
+  "Max 800 ml"
+ ],
  "plastik kahvaltılık saklama kabı": [
-  27,
+  1,
   "Buzluk Kabı 777 ml"
  ],
  "plastik kap": null,
  "plastik kapak": null,
  "plastik kapaklı dolap": null,
- "plastik kapaklı kap": null,
+ "plastik kapaklı kap": [
+  6,
+  "Buzluk Kabı 777 ml"
+ ],
  "plastik kapaklı kutu": null,
  "plastik kapaklı sos kabı": [
-  56,
+  55,
   "Mini 100 ml"
  ],
- "plastik kaplar": null,
+ "plastik kaplar": [
+  23,
+  "Buzluk Kabı 777 ml"
+ ],
  "plastik kare kase": null,
  "plastik kase": null,
  "plastik kase kapaklı": null,
  "plastik kek saklama kabı": [
-  30,
-  "Kek ve Pasta Taşıma Kabı 30 cm"
+  105,
+  "Mini 100 ml"
  ],
  "plastik kristal tatlı kabı": null,
  "plastik muhallebi kabı": [
-  89,
+  90,
   "20'li Aşure Seti 220 ml"
  ],
  "plastik prizma kübik kase": null,
- "plastik saklama": null,
- "plastik saklama kabı": null,
- "plastik saklama kabı büyük": null,
- "plastik saklama kabı küçük": [
-  17,
-  "Mini 100 ml"
+ "plastik saklama": [
+  61,
+  "Buzluk Kabı 777 ml"
  ],
- "plastik saklama kapları": null,
+ "plastik saklama kabı": [
+  57,
+  "Max 962 ml"
+ ],
+ "plastik saklama kabı büyük": [
+  21,
+  "Buzluk Kabı 777 ml"
+ ],
+ "plastik saklama kabı küçük": [
+  2,
+  "Buzluk Kabı 777 ml"
+ ],
+ "plastik saklama kapları": [
+  15,
+  "Max 962 ml"
+ ],
  "plastik saklama kutusu": null,
  "plastik salata kabı": null,
  "plastik salata kasesi": [
-  87,
+  90,
   "4’lü Şeffaf Kapaklı Premium…"
  ],
  "plastik sos kabı": [
-  21,
+  3,
   "Mini 100 ml"
  ],
  "plastik sunum kasesi": null,
  "plastik sunumluk kase": null,
  "plastik sütlaç kabı": [
-  117,
-  "20'li Aşure Seti 220 ml"
+  119,
+  "Midi 220 ml"
  ],
  "plastik sızdırmaz saklama kabı": [
-  14,
+  28,
   "Buzluk Kabı 777 ml"
  ],
  "plastik tatlı kabı": null,
- "plastik tatlı kapları": null,
+ "plastik tatlı kapları": [
+  122,
+  "Midi 220 ml"
+ ],
  "plastik tatlı kasesi": null,
  "plastik uzun saklama kabı": null,
  "plastik yuvarlak kase": null,
@@ -891,108 +1152,138 @@
  "porsiyonluk kase": null,
  "porsiyonluk kek kalıbı": null,
  "porsiyonluk saklama kabı": [
-  21,
+  39,
   "Mini 100 ml"
  ],
  "porsiyonluk tart kalıbı": null,
  "pp5 saklama kabı": null,
  "regal derin dondurucu": null,
  "rende saklama kabı": [
-  116,
+  11,
   "Buzluk Kabı 777 ml"
  ],
  "rendeli karıştırma ve saklama kabı": null,
  "rendeli saklama kabı": [
-  115,
-  "Midi 220 ml"
+  2,
+  "Family 527 ml"
  ],
  "rendeli çelik saklama kabı": null,
- "renkli saklama kabı": null,
+ "renkli saklama kabı": [
+  5,
+  "Family 527 ml"
+ ],
  "reçel kabı": null,
  "reçel saklama kabı": null,
  "saklama dondurucu": [
-  14,
+  6,
   "Buzluk Kabı 777 ml"
  ],
  "saklama kabı": [
-  136,
-  "Mini 100 ml"
+  21,
+  "Buzluk Kabı 777 ml"
  ],
  "saklama kabı 0": null,
  "saklama kabı 1": null,
  "saklama kabı 10": [
-  10,
+  3,
   "Buzluk Kabı 777 ml"
  ],
  "saklama kabı 10 litre": null,
  "saklama kabı 15lt": null,
  "saklama kabı 2": [
-  133,
+  29,
   "20'li Aşure Seti 220 ml"
  ],
- "saklama kabı 2 litre": null,
- "saklama kabı 20 lt": null,
- "saklama kabı 2000 ml": null,
- "saklama kabı 24": null,
- "saklama kabı 2lt": null,
- "saklama kabı 3": null,
- "saklama kabı 3 litre": null,
- "saklama kabı 30 litre": null,
- "saklama kabı 36 lı": [
-  30,
+ "saklama kabı 2 litre": [
+  13,
   "Buzluk Kabı 777 ml"
  ],
- "saklama kabı 4": [
-  132,
-  "20'li Aşure Seti 220 ml"
+ "saklama kabı 20 lt": null,
+ "saklama kabı 2000 ml": [
+  1,
+  "Buzluk Kabı 777 ml"
  ],
+ "saklama kabı 24": [
+  6,
+  "Max 962 ml"
+ ],
+ "saklama kabı 2lt": null,
+ "saklama kabı 3": null,
+ "saklama kabı 3 litre": [
+  1,
+  "Buzluk Kabı 777 ml"
+ ],
+ "saklama kabı 30 litre": [
+  16,
+  "Mega Pack I Mikrodalgaya ve…"
+ ],
+ "saklama kabı 36 lı": [
+  2,
+  "Buzluk Kabı 777 ml"
+ ],
+ "saklama kabı 4": null,
  "saklama kabı 40 litre": null,
  "saklama kabı 5": null,
- "saklama kabı 5 kg": null,
+ "saklama kabı 5 kg": [
+  3,
+  "Max 962 ml"
+ ],
  "saklama kabı 50 lt": null,
- "saklama kabı 6": null,
+ "saklama kabı 6": [
+  4,
+  "Buzluk Kabı 777 ml"
+ ],
  "saklama kabı 7": null,
- "saklama kabı 8": null,
+ "saklama kabı 8": [
+  112,
+  "Mega Pack I Mikrodalgaya ve…"
+ ],
  "saklama kabı 80 lt": null,
  "saklama kabı 9": null,
- "saklama kabı düzenleyici": null,
- "saklama kabı etiketi": null,
+ "saklama kabı düzenleyici": [
+  2,
+  "Buzluk Kabı 777 ml"
+ ],
+ "saklama kabı etiketi": [
+  21,
+  "Buzluk Kabı 777 ml"
+ ],
  "saklama kabı seti": [
-  135,
-  "Family 527 ml"
+  4,
+  "Buzluk Kabı 777 ml"
  ],
  "saklama kabı seti 0": null,
  "saklama kabı seti 1": null,
  "saklama kabı seti 2": [
-  41,
+  9,
   "20'li Aşure Seti 220 ml"
  ],
  "saklama kabı seti 3": null,
  "saklama kabı seti 4": [
-  16,
+  6,
   "20'li Aşure Seti 220 ml"
  ],
  "saklama kabı seti 5": null,
  "saklama kabı seti 6": null,
  "saklama kabı seti 7": [
-  138,
+  125,
   "5'li %100 Sızdırmaz Contalı…"
  ],
  "saklama kabı seti 8": [
-  102,
+  49,
   "Mega Pack I Mikrodalgaya ve…"
  ],
  "saklama kabı seti 9": [
-  50,
+  64,
   "Mega 6'lı Silikon Contalı…"
  ],
  "saklama kapları": [
-  67,
-  "Max 962 ml"
+  9,
+  "Buzluk Kabı 777 ml"
  ],
  "saklama kapları büyük": [
-  16,
-  "Max 962 ml"
+  14,
+  "Buzluk Kabı 777 ml"
  ],
  "saklama kutusu 10 litre": null,
  "salata doğrama kabı": null,
@@ -1001,8 +1292,8 @@
  "salata kasesi": null,
  "salata kasesi seti": null,
  "salata saklama kabı": [
-  19,
-  "Family 527 ml"
+  2,
+  "Buzluk Kabı 777 ml"
  ],
  "salata sunum kasesi": null,
  "salata taşıma kabı": null,
@@ -1011,14 +1302,14 @@
  "sebze meyve saklama kabı": null,
  "sebze saklama": null,
  "sebze saklama kabı": [
-  5,
+  9,
   "Buzluk Kabı 777 ml"
  ],
  "sebze saklama kutusu": null,
  "sebze yeşillik saklama kabı": null,
  "sebzelik saklama kabı": [
-  108,
-  "Buzluk Kabı 777 ml"
+  103,
+  "Mini 100 ml"
  ],
  "sefamerve kaşe kaban": null,
  "sefer tası": null,
@@ -1030,15 +1321,15 @@
  "servis kasesi": null,
  "silikon dondurucu kabı": [
   29,
-  "Buzluk Kabı 777 ml"
+  "Mini 100 ml"
  ],
  "sirkelik limonluk sosluk": null,
  "siyah salata kasesi": [
-  67,
+  39,
   "4 Litre"
  ],
  "sos kabı": [
-  59,
+  7,
   "Mini 100 ml"
  ],
  "sos kabı 0": null,
@@ -1046,7 +1337,7 @@
  "sos kabı 2": null,
  "sos kabı 3": null,
  "sos kabı 30 cc": [
-  86,
+  85,
   "Mini 100 ml"
  ],
  "sos kabı 4": null,
@@ -1056,33 +1347,33 @@
  "sos kabı 8": null,
  "sos kabı 9": null,
  "sos saklama kabı": [
-  13,
+  6,
   "Mini 100 ml"
  ],
  "sosluk": null,
  "sosluk buzluk kabı": null,
  "sosluk buzluk saklama kabı": [
-  6,
-  "Family 527 ml"
+  3,
+  "Mini 100 ml"
  ],
  "sosluk kabı": null,
  "sosluk kase": null,
  "sosluk reçellik": null,
  "sosluk reçellik kahvaltılık porselen": null,
  "sosluk saklama kabı": [
-  19,
+  2,
   "Mini 100 ml"
  ],
  "sosluk sütlük": null,
  "sunumluk salata kasesi": null,
  "sütlaç güveç kabı": null,
  "sütlaç kabı": [
-  80,
+  34,
   "20'li Aşure Seti 220 ml"
  ],
  "sütlük ve sosluk": null,
  "süzgeçli saklama kabı": [
-  5,
+  4,
   "Max 962 ml"
  ],
  "sıcak tutan saklama kabı": [
@@ -1100,15 +1391,15 @@
  ],
  "sızdırmaz saklama": null,
  "sızdırmaz saklama kabı": [
-  12,
-  "Buzluk Kabı 777 ml"
- ],
- "sızdırmaz salata kabı": [
   2,
   "Buzluk Kabı 777 ml"
  ],
+ "sızdırmaz salata kabı": [
+  9,
+  "Buzluk Kabı 777 ml"
+ ],
  "sızdırmaz sos kabı": [
-  14,
+  9,
   "Mini 100 ml"
  ],
  "tatlı kabı": null,
@@ -1118,7 +1409,10 @@
  "tavuk suyu saklama kabı": null,
  "taç saklama kabı": null,
  "taç çelik saklama kabı": null,
- "taşınabilir saklama kabı": null,
+ "taşınabilir saklama kabı": [
+  5,
+  "Mini 100 ml"
+ ],
  "tek kullanımlık tatlı kabı": null,
  "tereyağı saklama": null,
  "tereyağı saklama kabı": [
@@ -1134,25 +1428,25 @@
  "tupperware peynir saklama kabı": null,
  "tupperware saklama kabı": null,
  "turşu saklama kabı": [
-  22,
+  18,
   "Buzluk Kabı 777 ml"
  ],
  "un saklama kabı": [
-  21,
-  "Buzluk Kabı 777 ml"
+  22,
+  "Max 962 ml"
  ],
  "un saklama kabı büyük": null,
  "un şeker saklama kabı": null,
  "un şeker çay saklama kabı": null,
  "uzun saklama kabı": [
-  16,
+  17,
   "Buzluk Kabı 777 ml"
  ],
  "yatay saklama kabı": null,
  "yemek hazırlık kabı": null,
  "yemek kabı": null,
  "yemek saklama": [
-  5,
+  2,
   "Buzluk Kabı 777 ml"
  ],
  "yemek saklama bonesi": null,
@@ -1164,16 +1458,16 @@
  "yemek saklama kabı 1": null,
  "yemek saklama kabı 2": null,
  "yemek saklama kabı 3": [
-  100,
-  "İki Bölmeli Saklama Kabı 3'lü 1200 ml"
+  74,
+  "3'lü İki Bölmeli Gıda Saklama Kabı Seti 1200 ml"
  ],
  "yemek saklama kabı 4": null,
  "yemek saklama kabı 5": [
-  66,
+  58,
   "Kilitli Kapaklı Saklama Kabı 2'li 1575 ml"
  ],
  "yemek saklama kabı 6": [
-  58,
+  41,
   "Kilitli Kapaklı Saklama Kabı 1575 ml"
  ],
  "yemek saklama kabı 7": null,
@@ -1188,32 +1482,26 @@
  "yemek taşıma kutusu": null,
  "yemek taşıma saklama kabı": null,
  "yemeklik saklama kabı": [
-  7,
-  "Family 527 ml"
- ],
- "yeşillik saklama kabı": null,
- "yumurta çırpma kabı": null,
- "yuvarlak kek saklama kabı": [
-  18,
-  "Kek ve Pasta Taşıma Kabı 30 cm"
- ],
- "yuvarlak plastik kap": [
-  144,
-  "Kek ve Pasta Taşıma Kabı 30 cm"
- ],
- "yuvarlak saklama": [
-  93,
-  "Kek ve Pasta Taşıma Kabı 30 cm"
- ],
- "yuvarlak saklama kabı": null,
- "zeytin saklama": null,
- "zeytin saklama kabı": [
   10,
   "Buzluk Kabı 777 ml"
  ],
+ "yeşillik saklama kabı": null,
+ "yumurta çırpma kabı": null,
+ "yuvarlak kek saklama kabı": null,
+ "yuvarlak plastik kap": null,
+ "yuvarlak saklama": null,
+ "yuvarlak saklama kabı": [
+  2,
+  "Family 678 ml"
+ ],
+ "zeytin saklama": null,
+ "zeytin saklama kabı": [
+  18,
+  "Buzluk Kabı 777 ml"
+ ],
  "zeytin ve turşu saklama kabı": [
-  113,
-  "Family 527 ml"
+  110,
+  "Mini 100 ml"
  ],
  "zeytinlik turşuluk saklama kabı": null,
  "zezedesing saklama kabı": null,
@@ -1231,7 +1519,7 @@
  "çelik kase seti": null,
  "çelik saklama kabı": null,
  "çelik saklama kabı seti": [
-  2,
+  1,
   "Buzluk Kabı 777 ml"
  ],
  "çelik saklama yemek kabı": null,
@@ -1243,7 +1531,7 @@
  "çift kapaklı buzdolabı": null,
  "çok amaçlı kase seti": null,
  "çok bölmeli saklama kabı": [
-  9,
+  7,
   "Buzluk Kabı 777 ml"
  ],
  "çorba kabı": null,
@@ -1256,11 +1544,11 @@
   "Buzluk Kabı 777 ml"
  ],
  "çırpma kabı": [
-  119,
+  134,
   "Mikser Kabı Kapaklı 1600 ml"
  ],
  "ölçekli saklama kabı": [
-  4,
+  2,
   "Buzluk Kabı 777 ml"
  ],
  "ölçülü saklama kabı": [
@@ -1269,16 +1557,16 @@
  ],
  "öğün kabı": null,
  "öğün kapları": [
-  14,
-  "Buzluk Kabı 777 ml"
+  10,
+  "Max 962 ml"
  ],
  "öğün saklama kabı": null,
- "ısıtmalı saklama kabı": null,
- "ısıtmalı sefer tası": null,
- "ısıtıcılı saklama kabı": [
-  89,
+ "ısıtmalı saklama kabı": [
+  117,
   "Mini 100 ml"
  ],
+ "ısıtmalı sefer tası": null,
+ "ısıtıcılı saklama kabı": null,
  "ısıya dayanıklı saklama kabı": [
   1,
   "Buzluk Kabı 777 ml"
@@ -1297,18 +1585,18 @@
   "Buzluk Kabı 777 ml"
  ],
  "şeffaf kapaklı saklama kabı": [
-  3,
+  1,
   "Buzluk Kabı 777 ml"
  ],
  "şeffaf kapaklı tatlı kabı": [
-  36,
+  2,
   "20'li Aşure Seti 220 ml"
  ],
  "şeffaf kase": null,
  "şeffaf mika kase": null,
  "şeffaf plastik kase": null,
  "şeffaf plastik saklama kabı": [
-  4,
+  3,
   "Max 962 ml"
  ],
  "şeffaf plastik saklama kutusu": null,
@@ -1327,7 +1615,7 @@
  "şeffaf saklama kutusu": null,
  "şeffaf salata kasesi": null,
  "şeffaf sos kabı": [
-  63,
+  64,
   "Mini 100 ml"
  ]
 }
