@@ -116,21 +116,56 @@ PLATFORMLAR = {"Trendyol": trendyol, "Hepsiburada": hepsiburada, "golcia.com": g
 
 # ---- karşılaştırma ----
 
-def fark(eski, yeni):
-    satir = []
+TUR = {"🆕": "yeni ilan", "❌": "ilan kapandı", "✏️": "ad değişti", "⚠️": "stok bitti", "✅": "stok geldi",
+       "💸": "fiyat değişti"}
+
+
+def fark(eski, yeni, platform=""):
+    """Her değişiklik ayrı blok: başta emoji + ne olduğu, altında ilanın TAM adı (renk/boy sonda olduğu için kesilmez)."""
+    def link(k, v):
+        if platform == "Trendyol":
+            return f"\nhttps://www.trendyol.com/golcia/x-p-{k}"
+        return f"\n{v['url']}" if v.get("url") else ""
+    blok = []
     for k in yeni.keys() - eski.keys():
-        satir.append(f"🆕 yeni ilan: {kisa(yeni[k]['ad'])}")
+        blok.append(f"🆕 YENİ İLAN açıldı\n{tam(yeni[k]['ad'])}\nFiyat: {tl(yeni[k].get('fiyat'))}{link(k, yeni[k])}")
     for k in eski.keys() - yeni.keys():
-        satir.append(f"❌ kalktı/kapandı: {kisa(eski[k]['ad'])}")
+        blok.append(f"❌ İLAN KAPANDI: mağazada artık görünmüyor (çoğu zaman stok bitince olur)\n{tam(eski[k]['ad'])}"
+                    f"\nSon fiyatı: {tl(eski[k].get('fiyat'))}{link(k, eski[k])}")
     for k in eski.keys() & yeni.keys():
         e, y = eski[k], yeni[k]
         if e.get("ad") and y.get("ad") and e["ad"] != y["ad"]:
-            satir.append(f"✏️ ad değişti: {kisa(e['ad'])} → {kisa(y['ad'])}")
+            blok.append(f"✏️ AD DEĞİŞTİ\nEski: {tam(e['ad'])}\nYeni: {tam(y['ad'])}{link(k, y)}")
         if e.get("stok") != y.get("stok"):
-            satir.append(f"{'✅' if y.get('stok') == 'var' else '⚠️'} stok {e.get('stok')} → {y.get('stok')}: {kisa(y['ad'])}")
+            blok.append(f"✅ STOK GELDİ\n{tam(y['ad'])}{link(k, y)}" if y.get("stok") == "var"
+                        else f"⚠️ STOK BİTTİ\n{tam(y['ad'])}{link(k, y)}")
         if e.get("fiyat") and y.get("fiyat") and abs(e["fiyat"] - y["fiyat"]) > 0.01:
-            satir.append(f"💸 fiyat {tl(e['fiyat'])} → {tl(y['fiyat'])}: {kisa(y['ad'])}")
-    return sorted(satir)
+            yon = "düştü" if y["fiyat"] < e["fiyat"] else "arttı"
+            blok.append(f"💸 FİYAT {yon.upper()}: {tl(e['fiyat'])} → {tl(y['fiyat'])} "
+                        f"(%{abs(y['fiyat'] / e['fiyat'] - 1) * 100:.0f})\n{tam(y['ad'])}{link(k, y)}")
+    return sorted(blok)
+
+
+def ozet(bloklar):
+    """Bildirim başlığı: '1 ilan kapandı, 2 fiyat değişti'."""
+    say = {}
+    for b in bloklar:
+        t = next((v for e, v in TUR.items() if b.startswith(e)), None)
+        if t:
+            say[t] = say.get(t, 0) + 1
+    return ", ".join(f"{n} {t}" for t, n in say.items())
+
+
+def parcala(metin, sinir=3300):
+    # ntfy mesajı ~4 KB: sığmazsa bölüm sınırından (boş satır) böl
+    parcalar, cur = [], ""
+    for bolum in metin.split("\n\n"):
+        if cur and len((cur + bolum).encode()) > sinir:
+            parcalar.append(cur.strip())
+            cur = ""
+        cur += bolum + "\n\n"
+    parcalar.append(cur.strip())
+    return parcalar
 
 
 def yorum_kontrol(eski):
@@ -163,7 +198,13 @@ def kisa(ad):
     return ad if len(ad) <= 60 else ad[:57] + "…"
 
 
+def tam(ad):
+    return re.sub(r"^GOLCIA\s+", "", ad or "?")
+
+
 def tl(x):
+    if x is None:
+        return "?"
     return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " TL"
 
 
@@ -191,7 +232,7 @@ def main():
     dene = "--dene" in sys.argv
     hepsi = "--hepsi" in sys.argv or time.gmtime().tm_min < 15
     durum = json.load(open(DURUM, encoding="utf-8")) if os.path.exists(DURUM) else {}
-    mesaj, hata_mesaj = [], []
+    mesaj, hata_mesaj, degisen = [], [], []
     bugun = time.strftime("%Y-%m-%d")
     # Bot durup geri geldiyse Efe bilsin (GitHub zamanlayıcısı 10–12 Ara'da turları atladı)
     son = int(open(NABIZ).read()) if os.path.exists(NABIZ) else durum.get("son_tur")
@@ -220,9 +261,10 @@ def main():
         if "ilanlar" not in eski:
             mesaj.append(f"{ad}\n📋 ilk kayıt: {len(yeni)} ilan (bundan sonra sadece değişiklik)")
         else:
-            d = fark(eski["ilanlar"], yeni)
+            d = fark(eski["ilanlar"], yeni, ad)
             if d:
-                mesaj.append(f"{ad}\n" + "\n".join(d))
+                degisen += d
+                mesaj.append(f"━━ {ad} ━━\n\n" + "\n\n".join(d))
             ad_degisen = sum(x.startswith("✏️") for x in d)
             if ad == "Trendyol" and ad_degisen:  # BEYIN §7: 14 gün sonra etkiyi ölç
                 tarih = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 14 * 86400))
@@ -254,9 +296,10 @@ def main():
     if metin:
         print(metin)
         if not dene:
-            adet = sum(m.count("\n") or 1 for m in mesaj) or len(hata_mesaj)
-            bildir(f"GOLCIA BOT: {adet} değişiklik" if mesaj else "GOLCIA BOT: okuma sorunu", metin,
-                   5 if mesaj else 3)
+            baslik = f"GOLCIA BOT: {ozet(degisen) or 'hatırlatma'}" if mesaj else "GOLCIA BOT: okuma sorunu"
+            parcalar = parcala(metin)
+            for i, p in enumerate(parcalar, 1):
+                bildir(baslik + (f" ({i}/{len(parcalar)})" if len(parcalar) > 1 else ""), p, 5 if mesaj else 3)
     for y in yorumlar:  # her yorum ayrı bildirim: dokununca kendi ilanı açılsın
         print("\n".join(map(str, y)))
         if not dene:
@@ -428,14 +471,7 @@ def arama_main():
         return
     with open(RAPOR, "w", encoding="utf-8") as f:
         f.write(md)
-    # ntfy mesajı ~4 KB: sığmazsa bölüm sınırından (boş satır) böl
-    parcalar, cur = [], ""
-    for bolum in metin.split("\n\n"):
-        if cur and len((cur + bolum).encode()) > 3300:
-            parcalar.append(cur.strip())
-            cur = ""
-        cur += bolum + "\n\n"
-    parcalar.append(cur.strip())
+    parcalar = parcala(metin)
     for i, p in enumerate(parcalar, 1):
         bildir(f"Akşam raporu {tarih}" + (f" ({i}/{len(parcalar)})" if len(parcalar) > 1 else ""), p, 3, RAPOR_LINK)
     kaydet(ARAMA, yeni)
@@ -446,11 +482,18 @@ def _kontrol():
     global al, ty
     a = {"1": {"ad": "A", "fiyat": 10.0, "stok": "var"}, "2": {"ad": "B", "fiyat": 5.0}, "4": {"ad": "D1", "fiyat": 2.0}}
     b = {"1": {"ad": "A", "fiyat": 12.5, "stok": "yok"}, "3": {"ad": "C", "fiyat": 1.0}, "4": {"ad": "D2", "fiyat": 2.0}}
-    d = fark(a, b)
-    assert any("yeni ilan: C" in x for x in d) and any("kalktı/kapandı: B" in x for x in d)
-    assert any("stok var → yok" in x for x in d) and any("10,00 TL → 12,50 TL" in x for x in d)
-    assert "✏️ ad değişti: D1 → D2" in d
+    uzun = "GOLCIA Kek ve Pasta Taşıma Kabı 30 cm Yuvarlak - Kilitli Kek Fanusu, Börek Saklama Kabı - Beyaz"
+    a["2"]["ad"] = uzun
+    d = fark(a, b, "Trendyol")
+    assert any(x.startswith("🆕 YENİ İLAN") and "\nC\nFiyat: 1,00 TL" in x for x in d), d
+    kapanan = next(x for x in d if x.startswith("❌ İLAN KAPANDI"))
+    assert uzun[7:] + "\nSon fiyatı: 5,00 TL\nhttps://www.trendyol.com/golcia/x-p-2" in kapanan, kapanan  # renk kesilmez
+    assert any(x.startswith("⚠️ STOK BİTTİ\nA") for x in d)
+    assert any(x.startswith("💸 FİYAT ARTTI: 10,00 TL → 12,50 TL (%25)") for x in d)
+    assert any(x.startswith("✏️ AD DEĞİŞTİ\nEski: D1\nYeni: D2") for x in d)
     assert fark(a, a) == []
+    assert set(ozet(d).split(", ")) == {"1 fiyat değişti", "1 ilan kapandı", "1 stok bitti", "1 yeni ilan", "1 ad değişti"}, ozet(d)
+    assert len(parcala("\n\n".join(["x" * 1000] * 10))) == 4
 
     # golcia.com sayfası okunamazsa eski kayıt korunur ("kalktı" alarmı yok)
     def sahte_al(url, **kw):
