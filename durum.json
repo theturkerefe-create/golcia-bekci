@@ -30,6 +30,10 @@
     "ad": "GOLCIA Max 962 ml Mikrodalgaya ve Derin Dondurucuya Uygun Yıkanabilir 10'lu Saklama Kabı Seti",
     "fiyat": 349.9
    },
+   "HBCV0000DMWWKY": {
+    "ad": "GOLCIA 10'lu Saklama Kabı Seti 219 ml Polipropilen Materyal ile Yıkanabilir ve Sızdırmaz Özellikte",
+    "fiyat": 259.9
+   },
    "HBCV0000DMWWL2": {
     "ad": "GOLCIA Max 800 ml Mikrodalgaya ve Derin Dondurucuya Uygun Yıkanabilir 10'lu Saklama Kabı Seti",
     "fiyat": 317.75
@@ -711,13 +715,13 @@
    "GLC-MEGA2": {
     "ad": "GOLCIA Mega Pack II Mikrodalgaya ve Buzluğa Uygun Yıkanabilir 30'lu Saklama Kabı Seti - 3.79 Lt",
     "fiyat": 629.9,
-    "stok": "yok",
+    "stok": "var",
     "url": "https://golcia.com/golcia-mega-pack-ii-mikrodalgaya-ve-buzluga-uygun-yikanabilir-30-lu-saklama-kabi-seti---3-79-lt"
    },
    "GLC-MEGA3": {
     "ad": "GOLCIA Mega Pack III Mikrodalgaya ve Buzluğa Uygun Yıkanabilir 30'lu Saklama Kabı Seti - 14,24 lt",
     "fiyat": 629.9,
-    "stok": "yok",
+    "stok": "var",
     "url": "https://golcia.com/golcia-mega-pack-iii-mikrodalgaya-ve-buzluga-uygun-yikanabilir-30-lu-saklama-kabi-seti---14-24-lt"
    },
    "GLC-MEGA4": {
@@ -813,7 +817,7 @@
    "GLC220D-10": {
     "ad": "GOLCIA Midi 219 ml Mikrodalgaya ve Derin Dondurucuya Uygun Yıkanabilir 10'lu Saklama Kabı Seti",
     "fiyat": 282.69,
-    "stok": "yok",
+    "stok": "var",
     "url": "https://golcia.com/midi-219-ml-10lu-saklama-kabi-seti"
    },
    "GLC500D-10": {
