@@ -3,7 +3,7 @@
   "hata": false,
   "ilanlar": {
    "HBCV0000DJGYP9": {
-    "ad": "GOLCIA Family 527 ml Mikrodalgaya ve Derin Dondurucuya Uygun Yıkanabilir 10'lu Saklama Kabı Seti",
+    "ad": "GOLCIA 10'lu - 527 ml Saklama Kabı Seti - Buzluk Kabı Mikrodalgaya ve Derin Dondurucuya Uygun Yıkanabilir - BPA İçermez",
     "fiyat": 301.04
    },
    "HBCV0000DMWWKM": {
@@ -15,7 +15,7 @@
     "fiyat": 309.9
    },
    "HBCV0000DMWWKQ": {
-    "ad": "GOLCIA Mini 60 ml Mikrodalgaya ve Derin Dondurucuya Uygun Yıkanabilir 10'lu Saklama Kabı Seti",
+    "ad": "GOLCIA 10'lu Sos Kabı Seti - 60 ml - Et Suyu Mikrodalga ve Derin Dondurucuya Uygun Yıkanabilir - BPA İçermez",
     "fiyat": 159.9
    },
    "HBCV0000DMWWKS": {
@@ -45,7 +45,7 @@
    },
    "1126286631": {
     "ad": "10'lu - 220 ml Yuvarlak Saklama Kabı, Tatlı, Sütlaç ve Bebek Maması Kabı - Mikrodalga ve Derin Dondurucuya Uygun - BPA İçermez",
-    "fiyat": 205.64
+    "fiyat": 239.9
    },
    "1126286670": {
     "ad": "10'lu Sos Kabı Seti - 60 ml - Et Suyu Mikrodalga ve Derin Dondurucuya Uygun Yıkanabilir - BPA İçermez",
@@ -386,7 +386,7 @@
   }
  },
  "golcia.com": {
-  "hata": false,
+  "hata": true,
   "ilanlar": {
    "GLC-05332-413": {
     "ad": "Gıda ile Temasa Uygun Ekmek Kutusu Kapaklı 37x27 cm - Plastik Ekmeklik - Antrasit Gri",
