@@ -382,7 +382,7 @@
   }
  },
  "golcia.com": {
-  "hata": true,
+  "hata": false,
   "ilanlar": {
    "GLC-05332-413": {
     "ad": "Gıda ile Temasa Uygun Ekmek Kutusu Kapaklı 37x27 cm - Plastik Ekmeklik - Antrasit Gri",
@@ -777,7 +777,7 @@
    "GLC1000D-10": {
     "ad": "Buzluk Kabı 962 ml Mikrodalgaya ve Derin Dondurucuya Uygun Yıkanabilir 10'lu Saklama Kabı Seti - Buzluk Kabı",
     "fiyat": 419.9,
-    "stok": "var",
+    "stok": "yok",
     "url": "https://golcia.com/max-962-ml-10lu-saklama-kabi-seti"
    },
    "GLC1100Y-10": {
