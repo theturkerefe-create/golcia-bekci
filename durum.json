@@ -22,10 +22,6 @@
     "ad": "GOLCIA 10'lu - 220 ml Yuvarlak Saklama Kabı, Tatlı, Sütlaç ve Bebek Maması Kabı - Mikrodalga ve Derin Dondurucuya Uygun - BPA İçermez",
     "fiyat": 239.9
    },
-   "HBCV0000DMWWKU": {
-    "ad": "GOLCIA 10'lu - 777 ml Saklama Kabı Seti - Buzluk Kabı Mikrodalgaya ve Derin Dondurucuya Uygun Yıkanabilir - BPA İçermez",
-    "fiyat": 329.9
-   },
    "HBCV0000DMWWKW": {
     "ad": "GOLCIA 10'lu - 962 ml Saklama Kabı Seti - Buzluk Kabı Mikrodalgaya ve Derin Dondurucuya Uygun Yıkanabilir - BPA İçermez",
     "fiyat": 349.9
@@ -839,7 +835,7 @@
    "GLC750D-10": {
     "ad": "Buzluk Kabı 777 ml 10'lu Dikdörtgen Yemek Saklama Kabı Seti - Dondurucu, Mikrodalga - Max",
     "fiyat": 399.9,
-    "stok": "var",
+    "stok": "yok",
     "url": "https://golcia.com/max-777-ml-10lu-saklama-kabi-seti"
    },
    "GLC751D-10": {
